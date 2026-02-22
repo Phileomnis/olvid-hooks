@@ -1,0 +1,39 @@
+services:
+  daemon:
+    image: olvid/bot-daemon:1.5.0
+    environment:
+      - OLVID_ADMIN_CLIENT_KEY_CLI=a1312e56-a5b7-4d11-a63d-3e600f4f10d2
+    ports:
+      - 50051:50051
+    # volumes:
+    #   - ./data:/daemon/data
+  cli:
+    image: olvid/bot-python-runner:1.5.0
+    entrypoint: "olvid-cli"
+    environment:
+      - OLVID_ADMIN_CLIENT_KEY=a1312e56-a5b7-4d11-a63d-3e600f4f10d2
+      - OLVID_DAEMON_TARGET=daemon:50051
+    stdin_open: true
+    tty: true
+    profiles: ["cli"]
+  grafana:
+    image: grafana/grafana-enterprise
+    container_name: grafana
+    restart: unless-stopped
+    ports:
+      - '3000:3000'
+    network_mode: "host"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+  db:
+    image: postgres
+    restart: always
+    # set shared memory limit when using docker compose
+    shm_size: 128mb
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: olvid_hooks

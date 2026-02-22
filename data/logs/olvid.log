@@ -1,0 +1,902 @@
+[main]01-31-12:11:11 INFO : Found extra statements
+[main]01-31-12:11:11 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS outbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='outbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]01-31-12:11:11 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ai AFTER INSERT ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]01-31-12:11:11 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_au AFTER UPDATE ON outbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]01-31-12:11:11 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ad AFTER DELETE ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]01-31-12:11:11 INFO : Found extra statements
+[main]01-31-12:11:11 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS inbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='inbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]01-31-12:11:11 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ai AFTER INSERT ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]01-31-12:11:11 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_au AFTER UPDATE ON inbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]01-31-12:11:11 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ad AFTER DELETE ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]01-31-12:11:12 INFO : Found extra statements
+[main]01-31-12:11:12 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS owned_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='owned_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]01-31-12:11:12 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ai AFTER INSERT ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]01-31-12:11:12 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_au AFTER UPDATE ON owned_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]01-31-12:11:12 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ad AFTER DELETE ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]01-31-12:11:13 INFO : DbMigration: Start App Migration
+[main]01-31-12:11:13 INFO : DbMigration: Expected App Schema: VERSION_8
+[main]01-31-12:11:13 INFO : DbMigration: First run, no version in database
+[main]01-31-12:11:13 INFO : DbMigration: Store version VERSION_8 is database
+[main]01-31-12:11:13 INFO : DbMigration: No need to perform migration
+[App-AsyncTaskExecutor-2]01-31-12:11:17 INFO : 0 outbound message(s) to delete
+[App-AsyncTaskExecutor-2]01-31-12:11:17 INFO : 0 inbound message(s) to delete
+[App-AsyncTaskExecutor-2]01-31-12:11:17 INFO : 0 owned message(s) to delete
+[main]01-31-12:11:17 INFO : Clean 0 MessageRef
+[main]01-31-12:11:20 INFO : Started grpc server, listening on port 50051
+[main]02-01-16:35:10 INFO : Found extra statements
+[main]02-01-16:35:10 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS outbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='outbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-01-16:35:10 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ai AFTER INSERT ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-01-16:35:10 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_au AFTER UPDATE ON outbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-01-16:35:10 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ad AFTER DELETE ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-01-16:35:10 INFO : Found extra statements
+[main]02-01-16:35:10 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS inbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='inbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-01-16:35:10 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ai AFTER INSERT ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-01-16:35:10 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_au AFTER UPDATE ON inbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-01-16:35:10 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ad AFTER DELETE ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-01-16:35:10 INFO : Found extra statements
+[main]02-01-16:35:10 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS owned_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='owned_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-01-16:35:10 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ai AFTER INSERT ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-01-16:35:10 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_au AFTER UPDATE ON owned_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-01-16:35:10 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ad AFTER DELETE ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-01-16:35:11 INFO : DbMigration: Start App Migration
+[main]02-01-16:35:11 INFO : DbMigration: Expected App Schema: VERSION_8
+[main]02-01-16:35:11 INFO : DbMigration: Current App Schema: VERSION_8
+[main]02-01-16:35:11 INFO : DbMigration: No need to perform migration
+[App-AsyncTaskExecutor-2]02-01-16:35:11 INFO : 0 outbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-01-16:35:11 INFO : 0 inbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-01-16:35:11 INFO : 0 owned message(s) to delete
+[main]02-01-16:35:11 INFO : Clean 0 MessageRef
+[main]02-01-16:35:11 INFO : Started grpc server, listening on port 50051
+[main]02-01-17:16:02 INFO : Found extra statements
+[main]02-01-17:16:02 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS outbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='outbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-01-17:16:02 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ai AFTER INSERT ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-01-17:16:02 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_au AFTER UPDATE ON outbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-01-17:16:02 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ad AFTER DELETE ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-01-17:16:02 INFO : Found extra statements
+[main]02-01-17:16:02 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS inbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='inbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-01-17:16:02 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ai AFTER INSERT ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-01-17:16:02 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_au AFTER UPDATE ON inbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-01-17:16:02 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ad AFTER DELETE ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-01-17:16:02 INFO : Found extra statements
+[main]02-01-17:16:02 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS owned_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='owned_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-01-17:16:02 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ai AFTER INSERT ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-01-17:16:02 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_au AFTER UPDATE ON owned_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-01-17:16:02 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ad AFTER DELETE ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-01-17:16:02 INFO : DbMigration: Start App Migration
+[main]02-01-17:16:02 INFO : DbMigration: Expected App Schema: VERSION_8
+[main]02-01-17:16:02 INFO : DbMigration: Current App Schema: VERSION_8
+[main]02-01-17:16:02 INFO : DbMigration: No need to perform migration
+[App-AsyncTaskExecutor-2]02-01-17:16:02 INFO : 0 outbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-01-17:16:02 INFO : 0 inbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-01-17:16:02 INFO : 0 owned message(s) to delete
+[main]02-01-17:16:02 INFO : Clean 0 MessageRef
+[main]02-01-17:16:02 INFO : Started grpc server, listening on port 50051
+[main]02-07-11:16:19 INFO : Found extra statements
+[main]02-07-11:16:19 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS outbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='outbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-07-11:16:19 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ai AFTER INSERT ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-07-11:16:19 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_au AFTER UPDATE ON outbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-07-11:16:19 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ad AFTER DELETE ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-07-11:16:19 INFO : Found extra statements
+[main]02-07-11:16:19 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS inbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='inbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-07-11:16:19 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ai AFTER INSERT ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-07-11:16:19 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_au AFTER UPDATE ON inbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-07-11:16:19 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ad AFTER DELETE ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-07-11:16:19 INFO : Found extra statements
+[main]02-07-11:16:19 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS owned_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='owned_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-07-11:16:19 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ai AFTER INSERT ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-07-11:16:19 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_au AFTER UPDATE ON owned_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-07-11:16:19 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ad AFTER DELETE ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-07-11:16:19 INFO : DbMigration: Start App Migration
+[main]02-07-11:16:19 INFO : DbMigration: Expected App Schema: VERSION_8
+[main]02-07-11:16:19 INFO : DbMigration: Current App Schema: VERSION_8
+[main]02-07-11:16:19 INFO : DbMigration: No need to perform migration
+[App-AsyncTaskExecutor-2]02-07-11:16:20 INFO : 0 outbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-07-11:16:20 INFO : 0 inbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-07-11:16:20 INFO : 0 owned message(s) to delete
+[main]02-07-11:16:20 INFO : Clean 0 MessageRef
+[main]02-07-11:16:21 INFO : Started grpc server, listening on port 50051
+[grpc-default-worker-ELG-3-1]02-07-11:16:35 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-1]02-07-11:16:35 INFO : [94mIdentityList[0m
+[Engine-WebsocketCoordinator-create-0]02-07-11:19:24 INFO : WebsocketCreationOperation cancelled for reason 4
+[Engine-WebsocketCoordinator-create-0]02-07-11:19:24 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 686ms.
+[Engine-RegisterServerPushNotificationsCoordinator-0]02-07-11:19:25 INFO : RegisterPushNotificationOperation cancelled for reason 2
+[EXECUTOR-THREAD-2]02-07-11:19:25 INFO : [94mIdentityNew[0m
+[EXECUTOR-THREAD-2]02-07-11:19:25 INFO : [94mClientKeyNew[0m
+[Engine-WebsocketCoordinator-create-0]02-07-11:19:25 INFO : WebsocketCreationOperation cancelled for reason 1
+[OkHttp https://ws-server.olvid.io/...]02-07-11:19:25 INFO : Network detected (WebSocket connected), retrying all scheduled network jobs
+[Engine-WebsocketCoordinator-register-0]02-07-11:19:25 INFO : IdentityRegistrationOperation cancelled for reason 3
+[EXECUTOR-THREAD-2]02-07-11:19:47 INFO : [94mIdentityAdminGet[0m
+[EXECUTOR-THREAD-2]02-07-11:19:47 INFO : [33mnotification subscription new: 1: InvitationReceivedNotification[0m
+[EXECUTOR-THREAD-3]02-07-11:19:47 INFO : [33mnotification subscription new: 1: DiscussionNewNotification[0m
+[Engine-EngineNotificationPosting]02-07-11:21:03 INFO : [33mInvitationReceivedNotification[0m
+[EXECUTOR-THREAD-5]02-07-11:21:03 INFO : [33mnotification subscription end: 1: InvitationReceivedNotification[0m
+[EXECUTOR-THREAD-4]02-07-11:21:03 INFO : [94mInvitationAccept[0m
+[EXECUTOR-THREAD-4]02-07-11:21:03 INFO : [33mnotification subscription new: 1: InvitationUpdatedNotification[0m
+[Engine-EngineNotificationPosting]02-07-11:21:03 INFO : [33mInvitationUpdatedNotification[0m
+[Engine-EngineNotificationPosting]02-07-11:21:05 INFO : [33mInvitationUpdatedNotification[0m
+[EXECUTOR-THREAD-5]02-07-11:21:09 INFO : [33mnotification subscription end: 1: InvitationUpdatedNotification[0m
+[EXECUTOR-THREAD-5]02-07-11:21:09 INFO : [94mInvitationSas[0m
+[EXECUTOR-THREAD-5]02-07-11:21:09 INFO : [94mInvitationGet[0m
+[EXECUTOR-THREAD-5]02-07-11:21:09 INFO : [33mnotification subscription new: 1: InvitationDeletedNotification[0m
+[Engine-ProtocolOperation-0]02-07-11:21:15 WARN : Received a ping for a ChannelCreationWithContactDeviceProtocol from an untrusted or revoked ContactIdentity
+[Engine-DownloadMessagesAndListAttachmentsCoordinator-0]02-07-11:21:15 INFO : Found 0 pending PreKey inbox messages to process following a contact addition.
+[Engine-EngineNotificationPosting]02-07-11:21:15 INFO : [33mDiscussionNewNotification[0m
+[EXECUTOR-THREAD-4]02-07-11:21:15 INFO : [33mnotification subscription end: 1: DiscussionNewNotification[0m
+[Engine-EngineNotificationPosting]02-07-11:21:15 INFO : [33mInvitationDeletedNotification[0m
+[EXECUTOR-THREAD-5]02-07-11:21:15 INFO : [33mnotification subscription end: 1: InvitationDeletedNotification[0m
+[Engine-DownloadMessagesAndListAttachmentsCoordinator-0]02-07-11:21:21 INFO : Tagging an oblivious channel as supporting GKMV2
+[EXECUTOR-THREAD-5]02-07-11:21:32 INFO : [94mMessageSendWithAttachments[0m
+[grpc-default-worker-ELG-3-1]02-07-11:23:00 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-2]02-07-11:23:04 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-6]02-07-11:23:04 INFO : [94mIdentityList[0m
+[grpc-default-worker-ELG-3-2]02-07-11:26:38 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-07-11:26:45 WARN : Websocket exception
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-07-11:26:45 WARN : java.net.SocketTimeoutException: sent ping but didn't receive pong within 20000ms (after 20 successful ping/pongs)
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-07-11:26:45 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 676ms.
+[OkHttp https://ws-server.olvid.io/...]02-07-11:27:03 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 1946ms.
+[OkHttp https://ws-server.olvid.io/...]02-07-11:27:05 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 2145ms.
+[OkHttp https://ws-server.olvid.io/...]02-07-11:27:07 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 6273ms.
+[OkHttp https://ws-server.olvid.io/...]02-07-11:27:29 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 14502ms.
+[OkHttp https://ws-server.olvid.io/...]02-07-11:27:56 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[OkHttp https://ws-server.olvid.io/...]02-07-11:28:30 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[OkHttp https://ws-server.olvid.io/...]02-07-11:29:04 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[OkHttp https://ws-server.olvid.io/...]02-07-11:29:36 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[OkHttp https://ws-server.olvid.io/...]02-07-11:30:07 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[OkHttp https://ws-server.olvid.io/...]02-07-11:30:43 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[OkHttp https://ws-server.olvid.io/...]02-07-11:31:03 INFO : Network detected (WebSocket connected), retrying all scheduled network jobs
+[grpc-default-worker-ELG-3-3]02-07-13:11:21 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-7]02-07-13:11:24 INFO : [94mMessageSend[0m
+[grpc-default-worker-ELG-3-3]02-07-13:11:24 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-07-13:18:03 WARN : Websocket exception
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-07-13:18:03 WARN : java.net.SocketTimeoutException: sent ping but didn't receive pong within 20000ms (after 319 successful ping/pongs)
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-07-13:18:03 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 860ms.
+[OkHttp https://ws-server.olvid.io/...]02-07-13:18:20 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 1653ms.
+[OkHttp https://ws-server.olvid.io/...]02-07-13:18:22 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 2217ms.
+[OkHttp https://ws-server.olvid.io/...]02-07-13:18:24 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 4672ms.
+[OkHttp https://ws-server.olvid.io/...]02-07-13:18:29 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 12507ms.
+[OkHttp https://ws-server.olvid.io/...]02-07-13:18:54 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 16661ms.
+[OkHttp https://ws-server.olvid.io/...]02-07-13:19:10 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[OkHttp https://ws-server.olvid.io/...]02-07-13:19:31 INFO : Network detected (WebSocket connected), retrying all scheduled network jobs
+[main]02-07-13:27:16 INFO : Found extra statements
+[main]02-07-13:27:16 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS outbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='outbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-07-13:27:16 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ai AFTER INSERT ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-07-13:27:16 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_au AFTER UPDATE ON outbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-07-13:27:16 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ad AFTER DELETE ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-07-13:27:16 INFO : Found extra statements
+[main]02-07-13:27:16 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS inbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='inbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-07-13:27:16 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ai AFTER INSERT ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-07-13:27:16 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_au AFTER UPDATE ON inbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-07-13:27:16 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ad AFTER DELETE ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-07-13:27:16 INFO : Found extra statements
+[main]02-07-13:27:16 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS owned_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='owned_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-07-13:27:16 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ai AFTER INSERT ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-07-13:27:16 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_au AFTER UPDATE ON owned_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-07-13:27:16 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ad AFTER DELETE ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-07-13:27:16 INFO : DbMigration: Start App Migration
+[main]02-07-13:27:16 INFO : DbMigration: Expected App Schema: VERSION_8
+[main]02-07-13:27:16 INFO : DbMigration: Current App Schema: VERSION_8
+[main]02-07-13:27:16 INFO : DbMigration: No need to perform migration
+[App-AsyncTaskExecutor-2]02-07-13:27:19 INFO : 0 outbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-07-13:27:19 INFO : 0 inbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-07-13:27:19 INFO : 0 owned message(s) to delete
+[main]02-07-13:27:19 INFO : Clean 1 MessageRef
+[Engine-EngineNotificationPosting]02-07-13:27:19 INFO : 💾 BackupManager: seed generated, enabling automatic backups
+[Engine-EngineNotificationPosting]02-07-13:27:20 INFO : 💾 BackupManager: New backup: /daemon/backups/0001/backup-1770470840016.bytes
+[main]02-07-13:27:22 INFO : Started grpc server, listening on port 50051
+[Engine-DeviceDiscoveryTimer]02-07-13:27:24 INFO : Found 1 contacts with outdated device discovery. Starting corresponding deviceDiscoveryProtocols.
+[main]02-07-13:28:44 INFO : Found extra statements
+[main]02-07-13:28:44 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS outbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='outbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-07-13:28:44 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ai AFTER INSERT ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-07-13:28:44 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_au AFTER UPDATE ON outbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-07-13:28:44 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ad AFTER DELETE ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-07-13:28:44 INFO : Found extra statements
+[main]02-07-13:28:44 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS inbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='inbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-07-13:28:44 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ai AFTER INSERT ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-07-13:28:44 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_au AFTER UPDATE ON inbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-07-13:28:44 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ad AFTER DELETE ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-07-13:28:44 INFO : Found extra statements
+[main]02-07-13:28:44 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS owned_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='owned_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-07-13:28:44 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ai AFTER INSERT ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-07-13:28:44 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_au AFTER UPDATE ON owned_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-07-13:28:44 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ad AFTER DELETE ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-07-13:28:44 INFO : DbMigration: Start App Migration
+[main]02-07-13:28:44 INFO : DbMigration: Expected App Schema: VERSION_8
+[main]02-07-13:28:44 INFO : DbMigration: Current App Schema: VERSION_8
+[main]02-07-13:28:44 INFO : DbMigration: No need to perform migration
+[App-AsyncTaskExecutor-2]02-07-13:28:45 INFO : 0 outbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-07-13:28:45 INFO : 0 inbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-07-13:28:45 INFO : 0 owned message(s) to delete
+[main]02-07-13:28:45 INFO : Clean 0 MessageRef
+[Engine-EngineNotificationPosting]02-07-13:28:45 INFO : 💾 BackupManager: New backup: /daemon/backups/0001/backup-1770470925197.bytes
+[Engine-ServerQueryCoordinator-0]02-07-13:28:45 INFO : ServerQueryOperation cancelled for reason 2
+[main]02-07-13:28:45 INFO : Started grpc server, listening on port 50051
+[main]02-07-13:28:57 INFO : Found extra statements
+[main]02-07-13:28:57 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS outbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='outbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-07-13:28:57 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ai AFTER INSERT ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-07-13:28:57 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_au AFTER UPDATE ON outbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-07-13:28:57 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ad AFTER DELETE ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-07-13:28:57 INFO : Found extra statements
+[main]02-07-13:28:57 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS inbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='inbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-07-13:28:57 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ai AFTER INSERT ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-07-13:28:57 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_au AFTER UPDATE ON inbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-07-13:28:57 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ad AFTER DELETE ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-07-13:28:57 INFO : Found extra statements
+[main]02-07-13:28:57 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS owned_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='owned_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-07-13:28:57 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ai AFTER INSERT ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-07-13:28:57 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_au AFTER UPDATE ON owned_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-07-13:28:57 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ad AFTER DELETE ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-07-13:28:57 INFO : DbMigration: Start App Migration
+[main]02-07-13:28:57 INFO : DbMigration: Expected App Schema: VERSION_8
+[main]02-07-13:28:57 INFO : DbMigration: Current App Schema: VERSION_8
+[main]02-07-13:28:57 INFO : DbMigration: No need to perform migration
+[App-AsyncTaskExecutor-2]02-07-13:28:58 INFO : 0 outbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-07-13:28:58 INFO : 0 inbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-07-13:28:58 INFO : 0 owned message(s) to delete
+[main]02-07-13:28:58 INFO : Clean 0 MessageRef
+[Engine-EngineNotificationPosting]02-07-13:28:58 INFO : 💾 BackupManager: New backup: /daemon/backups/0001/backup-1770470938574.bytes
+[Engine-ServerQueryCoordinator-0]02-07-13:28:58 INFO : ServerQueryOperation cancelled for reason 2
+[main]02-07-13:28:58 INFO : Started grpc server, listening on port 50051
+[main]02-07-14:27:34 INFO : Found extra statements
+[main]02-07-14:27:34 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS outbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='outbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-07-14:27:34 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ai AFTER INSERT ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-07-14:27:34 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_au AFTER UPDATE ON outbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-07-14:27:34 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ad AFTER DELETE ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-07-14:27:34 INFO : Found extra statements
+[main]02-07-14:27:34 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS inbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='inbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-07-14:27:34 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ai AFTER INSERT ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-07-14:27:34 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_au AFTER UPDATE ON inbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-07-14:27:34 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ad AFTER DELETE ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-07-14:27:34 INFO : Found extra statements
+[main]02-07-14:27:34 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS owned_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='owned_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-07-14:27:34 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ai AFTER INSERT ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-07-14:27:34 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_au AFTER UPDATE ON owned_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-07-14:27:34 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ad AFTER DELETE ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-07-14:27:34 INFO : DbMigration: Start App Migration
+[main]02-07-14:27:34 INFO : DbMigration: Expected App Schema: VERSION_8
+[main]02-07-14:27:34 INFO : DbMigration: Current App Schema: VERSION_8
+[main]02-07-14:27:34 INFO : DbMigration: No need to perform migration
+[App-AsyncTaskExecutor-2]02-07-14:27:35 INFO : 0 outbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-07-14:27:35 INFO : 0 inbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-07-14:27:35 INFO : 0 owned message(s) to delete
+[main]02-07-14:27:35 INFO : Clean 0 MessageRef
+[Engine-EngineNotificationPosting]02-07-14:27:35 INFO : 💾 BackupManager: New backup: /daemon/backups/0001/backup-1770474455654.bytes
+[Engine-ServerQueryCoordinator-0]02-07-14:27:35 INFO : ServerQueryOperation cancelled for reason 2
+[main]02-07-14:27:36 INFO : Started grpc server, listening on port 50051
+[main]02-08-14:48:16 INFO : Found extra statements
+[main]02-08-14:48:16 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS outbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='outbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-08-14:48:16 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ai AFTER INSERT ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-08-14:48:16 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_au AFTER UPDATE ON outbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-08-14:48:16 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ad AFTER DELETE ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-08-14:48:16 INFO : Found extra statements
+[main]02-08-14:48:16 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS inbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='inbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-08-14:48:16 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ai AFTER INSERT ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-08-14:48:16 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_au AFTER UPDATE ON inbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-08-14:48:16 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ad AFTER DELETE ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-08-14:48:16 INFO : Found extra statements
+[main]02-08-14:48:16 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS owned_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='owned_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-08-14:48:16 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ai AFTER INSERT ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-08-14:48:16 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_au AFTER UPDATE ON owned_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-08-14:48:16 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ad AFTER DELETE ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-08-14:48:16 INFO : DbMigration: Start App Migration
+[main]02-08-14:48:16 INFO : DbMigration: Expected App Schema: VERSION_8
+[main]02-08-14:48:16 INFO : DbMigration: Current App Schema: VERSION_8
+[main]02-08-14:48:16 INFO : DbMigration: No need to perform migration
+[App-AsyncTaskExecutor-2]02-08-14:48:17 INFO : 0 outbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-08-14:48:17 INFO : 0 inbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-08-14:48:17 INFO : 0 owned message(s) to delete
+[main]02-08-14:48:17 INFO : Clean 0 MessageRef
+[Engine-EngineNotificationPosting]02-08-14:48:17 INFO : 💾 BackupManager: New backup: /daemon/backups/0001/backup-1770562097784.bytes
+[Engine-ServerQueryCoordinator-0]02-08-14:48:18 INFO : ServerQueryOperation cancelled for reason 2
+[main]02-08-14:48:18 INFO : Started grpc server, listening on port 50051
+[main]02-08-16:40:02 INFO : Found extra statements
+[main]02-08-16:40:02 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS outbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='outbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-08-16:40:02 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ai AFTER INSERT ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-08-16:40:02 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_au AFTER UPDATE ON outbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-08-16:40:02 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ad AFTER DELETE ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-08-16:40:02 INFO : Found extra statements
+[main]02-08-16:40:02 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS inbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='inbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-08-16:40:02 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ai AFTER INSERT ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-08-16:40:02 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_au AFTER UPDATE ON inbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-08-16:40:02 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ad AFTER DELETE ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-08-16:40:02 INFO : Found extra statements
+[main]02-08-16:40:02 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS owned_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='owned_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-08-16:40:02 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ai AFTER INSERT ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-08-16:40:02 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_au AFTER UPDATE ON owned_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-08-16:40:02 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ad AFTER DELETE ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-08-16:40:02 INFO : DbMigration: Start App Migration
+[main]02-08-16:40:02 INFO : DbMigration: Expected App Schema: VERSION_8
+[main]02-08-16:40:02 INFO : DbMigration: Current App Schema: VERSION_8
+[main]02-08-16:40:02 INFO : DbMigration: No need to perform migration
+[App-AsyncTaskExecutor-2]02-08-16:40:05 INFO : 0 outbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-08-16:40:05 INFO : 0 inbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-08-16:40:05 INFO : 0 owned message(s) to delete
+[main]02-08-16:40:05 INFO : Clean 0 MessageRef
+[Engine-EngineNotificationPosting]02-08-16:40:06 INFO : 💾 BackupManager: seed generated, enabling automatic backups
+[Engine-EngineNotificationPosting]02-08-16:40:06 INFO : 💾 BackupManager: New backup: /daemon/backups/0001/backup-1770568806895.bytes
+[main]02-08-16:40:09 INFO : Started grpc server, listening on port 50051
+[main]02-12-17:34:14 INFO : Found extra statements
+[main]02-12-17:34:14 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS outbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='outbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-12-17:34:14 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ai AFTER INSERT ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-12-17:34:14 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_au AFTER UPDATE ON outbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-12-17:34:14 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ad AFTER DELETE ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-12-17:34:14 INFO : Found extra statements
+[main]02-12-17:34:14 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS inbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='inbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-12-17:34:14 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ai AFTER INSERT ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-12-17:34:14 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_au AFTER UPDATE ON inbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-12-17:34:14 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ad AFTER DELETE ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-12-17:34:14 INFO : Found extra statements
+[main]02-12-17:34:14 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS owned_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='owned_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-12-17:34:14 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ai AFTER INSERT ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-12-17:34:14 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_au AFTER UPDATE ON owned_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-12-17:34:14 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ad AFTER DELETE ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-12-17:34:14 INFO : DbMigration: Start App Migration
+[main]02-12-17:34:14 INFO : DbMigration: Expected App Schema: VERSION_8
+[main]02-12-17:34:14 INFO : DbMigration: Current App Schema: VERSION_8
+[main]02-12-17:34:14 INFO : DbMigration: No need to perform migration
+[App-AsyncTaskExecutor-2]02-12-17:34:15 INFO : 0 outbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-12-17:34:15 INFO : 0 inbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-12-17:34:15 INFO : 0 owned message(s) to delete
+[main]02-12-17:34:15 INFO : Clean 0 MessageRef
+[Engine-EngineNotificationPosting]02-12-17:34:15 INFO : 💾 BackupManager: New backup: /daemon/backups/0001/backup-1770917655906.bytes
+[Engine-WellKnownDownloadCoordinator-0]02-12-17:34:16 INFO : Scheduling a Websocket cancel() for https://server.olvid.io in 500ms.
+[OkHttp https://ws-server.olvid.io/...]02-12-17:34:16 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 845ms.
+[Engine-ServerQueryCoordinator-0]02-12-17:34:16 INFO : ServerQueryOperation cancelled for reason 2
+[main]02-12-17:34:16 INFO : Started grpc server, listening on port 50051
+[Engine-WebsocketCoordinator-create-0]02-12-17:34:17 INFO : WebsocketCreationOperation cancelled for reason 1
+[main]02-15-15:04:08 INFO : Found extra statements
+[main]02-15-15:04:08 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS outbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='outbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-15-15:04:08 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ai AFTER INSERT ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-15-15:04:08 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_au AFTER UPDATE ON outbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-15-15:04:08 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ad AFTER DELETE ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-15-15:04:08 INFO : Found extra statements
+[main]02-15-15:04:08 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS inbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='inbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-15-15:04:08 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ai AFTER INSERT ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-15-15:04:08 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_au AFTER UPDATE ON inbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-15-15:04:08 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ad AFTER DELETE ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-15-15:04:08 INFO : Found extra statements
+[main]02-15-15:04:08 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS owned_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='owned_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-15-15:04:08 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ai AFTER INSERT ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-15-15:04:08 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_au AFTER UPDATE ON owned_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-15-15:04:08 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ad AFTER DELETE ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-15-15:04:08 INFO : DbMigration: Start App Migration
+[main]02-15-15:04:08 INFO : DbMigration: Expected App Schema: VERSION_8
+[main]02-15-15:04:08 INFO : DbMigration: Current App Schema: VERSION_8
+[main]02-15-15:04:08 INFO : DbMigration: No need to perform migration
+[App-AsyncTaskExecutor-2]02-15-15:04:09 INFO : 0 outbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-15-15:04:09 INFO : 0 inbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-15-15:04:09 INFO : 0 owned message(s) to delete
+[main]02-15-15:04:09 INFO : Clean 0 MessageRef
+[Engine-EngineNotificationPosting]02-15-15:04:09 INFO : 💾 BackupManager: New backup: /daemon/backups/0001/backup-1771167849446.bytes
+[Engine-RegisterServerPushNotificationsCoordinator-0]02-15-15:04:09 INFO : RegisterPushNotificationOperation cancelled for reason 2
+[Engine-RegisterServerPushNotificationsCoordinator-0]02-15-15:04:09 INFO : RegisterPushNotificationOperation cancelled for reason 2
+[Engine-ServerQueryCoordinator-0]02-15-15:04:09 INFO : ServerQueryOperation cancelled for reason 3
+[Engine-ServerQueryCoordinator-0]02-15-15:04:09 INFO : ServerQueryOperation cancelled for reason 3
+[Engine-WebsocketCoordinator-register-0]02-15-15:04:09 INFO : IdentityRegistrationOperation cancelled for reason 3
+[main]02-15-15:04:09 INFO : Started grpc server, listening on port 50051
+[Engine-DeviceDiscoveryTimer]02-15-15:04:14 INFO : Found 1 contacts with outdated device discovery. Starting corresponding deviceDiscoveryProtocols.
+[grpc-default-worker-ELG-3-1]02-15-15:27:44 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-1]02-15-15:29:22 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-2]02-15-15:29:24 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-2]02-15-15:32:15 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-3]02-15-15:49:05 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-3]02-15-16:42:42 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-4]02-15-16:42:49 INFO : [36mNew grpc connection: (new count: 1)[0m
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-15-17:04:29 WARN : Websocket exception
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-15-17:04:29 WARN : java.net.SocketTimeoutException: sent ping but didn't receive pong within 20000ms (after 359 successful ping/pongs)
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-15-17:04:29 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 587ms.
+[OkHttp https://ws-server.olvid.io/...]02-15-17:04:30 INFO : Network detected (WebSocket connected), retrying all scheduled network jobs
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-15-19:16:30 WARN : Websocket exception
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-15-19:16:30 WARN : java.net.SocketTimeoutException: sent ping but didn't receive pong within 20000ms (after 42 successful ping/pongs)
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-15-19:16:30 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 778ms.
+[OkHttp https://ws-server.olvid.io/...]02-15-19:16:31 INFO : Network detected (WebSocket connected), retrying all scheduled network jobs
+[grpc-default-worker-ELG-3-4]02-15-20:08:03 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-15-20:17:11 WARN : Websocket exception
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-15-20:17:11 WARN : java.net.SocketTimeoutException: sent ping but didn't receive pong within 20000ms (after 180 successful ping/pongs)
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-15-20:17:11 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 559ms.
+[OkHttp https://ws-server.olvid.io/...]02-15-20:17:11 INFO : Network detected (WebSocket connected), retrying all scheduled network jobs
+[main]02-16-10:42:08 INFO : Found extra statements
+[main]02-16-10:42:08 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS outbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='outbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-16-10:42:08 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ai AFTER INSERT ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-16-10:42:08 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_au AFTER UPDATE ON outbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-16-10:42:08 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ad AFTER DELETE ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-16-10:42:08 INFO : Found extra statements
+[main]02-16-10:42:08 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS inbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='inbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-16-10:42:08 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ai AFTER INSERT ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-16-10:42:08 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_au AFTER UPDATE ON inbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-16-10:42:08 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ad AFTER DELETE ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-16-10:42:08 INFO : Found extra statements
+[main]02-16-10:42:08 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS owned_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='owned_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-16-10:42:08 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ai AFTER INSERT ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-16-10:42:08 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_au AFTER UPDATE ON owned_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-16-10:42:08 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ad AFTER DELETE ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-16-10:42:08 INFO : DbMigration: Start App Migration
+[main]02-16-10:42:08 INFO : DbMigration: Expected App Schema: VERSION_8
+[main]02-16-10:42:08 INFO : DbMigration: Current App Schema: VERSION_8
+[main]02-16-10:42:08 INFO : DbMigration: No need to perform migration
+[App-AsyncTaskExecutor-2]02-16-10:42:09 INFO : 0 outbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-16-10:42:09 INFO : 0 inbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-16-10:42:09 INFO : 0 owned message(s) to delete
+[main]02-16-10:42:09 INFO : Clean 0 MessageRef
+[Engine-EngineNotificationPosting]02-16-10:42:09 INFO : 💾 BackupManager: New backup: /daemon/backups/0001/backup-1771238529586.bytes
+[Engine-ServerQueryCoordinator-0]02-16-10:42:10 INFO : ServerQueryOperation cancelled for reason 2
+[main]02-16-10:42:10 INFO : Started grpc server, listening on port 50051
+[grpc-default-worker-ELG-3-1]02-16-10:42:12 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-1]02-16-10:48:38 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-2]02-16-10:48:54 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-2]02-16-10:51:00 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-16-12:42:30 WARN : Websocket exception
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-16-12:42:30 WARN : java.net.SocketTimeoutException: sent ping but didn't receive pong within 20000ms (after 359 successful ping/pongs)
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-16-12:42:30 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 739ms.
+[OkHttp https://ws-server.olvid.io/...]02-16-12:42:31 INFO : Network detected (WebSocket connected), retrying all scheduled network jobs
+[main]02-22-09:19:02 INFO : Found extra statements
+[main]02-22-09:19:02 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS outbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='outbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-22-09:19:02 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ai AFTER INSERT ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-22-09:19:02 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_au AFTER UPDATE ON outbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-22-09:19:02 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ad AFTER DELETE ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-22-09:19:02 INFO : Found extra statements
+[main]02-22-09:19:02 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS inbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='inbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-22-09:19:02 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ai AFTER INSERT ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-22-09:19:02 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_au AFTER UPDATE ON inbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-22-09:19:02 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ad AFTER DELETE ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-22-09:19:02 INFO : Found extra statements
+[main]02-22-09:19:02 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS owned_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='owned_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-22-09:19:02 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ai AFTER INSERT ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-22-09:19:02 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_au AFTER UPDATE ON owned_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-22-09:19:02 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ad AFTER DELETE ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-22-09:19:02 INFO : DbMigration: Start App Migration
+[main]02-22-09:19:02 INFO : DbMigration: Expected App Schema: VERSION_8
+[main]02-22-09:19:02 INFO : DbMigration: Current App Schema: VERSION_8
+[main]02-22-09:19:02 INFO : DbMigration: No need to perform migration
+[App-AsyncTaskExecutor-2]02-22-09:19:02 INFO : 0 outbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-22-09:19:02 INFO : 0 inbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-22-09:19:02 INFO : 0 owned message(s) to delete
+[main]02-22-09:19:02 INFO : Clean 0 MessageRef
+[Engine-EngineNotificationPosting]02-22-09:19:02 INFO : 💾 BackupManager: New backup: /daemon/backups/0001/backup-1771751942908.bytes
+[Engine-WellKnownDownloadCoordinator-0]02-22-09:19:03 INFO : Scheduling a Websocket cancel() for https://server.olvid.io in 500ms.
+[OkHttp https://ws-server.olvid.io/...]02-22-09:19:03 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 786ms.
+[Engine-ServerQueryCoordinator-0]02-22-09:19:03 INFO : ServerQueryOperation cancelled for reason 2
+[main]02-22-09:19:03 INFO : Started grpc server, listening on port 50051
+[Engine-WebsocketCoordinator-create-0]02-22-09:19:03 INFO : WebsocketCreationOperation cancelled for reason 1
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-22-09:20:03 WARN : Websocket exception
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-22-09:20:03 WARN : java.net.SocketTimeoutException: sent ping but didn't receive pong within 20000ms (after 1 successful ping/pongs)
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-22-09:20:03 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 565ms.
+[OkHttp https://ws-server.olvid.io/...]02-22-09:20:19 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 1341ms.
+[OkHttp https://ws-server.olvid.io/...]02-22-09:20:21 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 2820ms.
+[OkHttp https://ws-server.olvid.io/...]02-22-09:20:23 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 6571ms.
+[grpc-default-worker-ELG-3-1]02-22-09:20:28 INFO : [36mNew grpc connection: (new count: 1)[0m
+[OkHttp https://ws-server.olvid.io/...]02-22-09:20:45 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 14720ms.
+[OkHttp https://ws-server.olvid.io/...]02-22-09:21:13 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[grpc-default-worker-ELG-3-1]02-22-09:21:20 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-2]02-22-09:21:24 INFO : [36mNew grpc connection: (new count: 1)[0m
+[OkHttp https://ws-server.olvid.io/...]02-22-09:21:49 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[grpc-default-worker-ELG-3-2]02-22-09:21:58 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-3]02-22-09:22:04 INFO : [36mNew grpc connection: (new count: 1)[0m
+[OkHttp https://ws-server.olvid.io/...]02-22-09:22:22 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[OkHttp https://ws-server.olvid.io/...]02-22-09:22:53 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[OkHttp https://ws-server.olvid.io/...]02-22-09:23:26 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[OkHttp https://ws-server.olvid.io/...]02-22-09:24:00 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[OkHttp https://ws-server.olvid.io/...]02-22-09:24:33 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[OkHttp https://ws-server.olvid.io/...]02-22-09:25:07 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[EXECUTOR-THREAD-1]02-22-09:25:11 ERROR: [31mMessageSend: UNAUTHENTICATED: Invalid client key[0m
+[OkHttp https://ws-server.olvid.io/...]02-22-09:25:39 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[OkHttp https://ws-server.olvid.io/...]02-22-09:26:14 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[EXECUTOR-THREAD-2]02-22-09:26:40 ERROR: [31mMessageSend: UNAUTHENTICATED: Invalid client key[0m
+[OkHttp https://ws-server.olvid.io/...]02-22-09:26:47 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[OkHttp https://ws-server.olvid.io/...]02-22-09:27:21 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[grpc-default-worker-ELG-3-3]02-22-09:27:37 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-4]02-22-09:27:39 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-3]02-22-09:27:44 ERROR: [31mMessageSend: UNAUTHENTICATED: Invalid client key[0m
+[OkHttp https://ws-server.olvid.io/...]02-22-09:27:55 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[grpc-default-worker-ELG-3-4]02-22-09:28:00 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-5]02-22-09:28:03 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-3]02-22-09:28:04 ERROR: [31mMessageSend: UNAUTHENTICATED: Invalid client key[0m
+[OkHttp https://ws-server.olvid.io/...]02-22-09:28:29 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[grpc-default-worker-ELG-3-5]02-22-09:28:43 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-6]02-22-09:28:46 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-4]02-22-09:28:47 ERROR: [31mMessageSend: UNAUTHENTICATED: Invalid client key[0m
+[grpc-default-worker-ELG-3-6]02-22-09:29:00 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[OkHttp https://ws-server.olvid.io/...]02-22-09:29:02 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[grpc-default-worker-ELG-3-7]02-22-09:29:03 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-4]02-22-09:29:05 ERROR: [31mMessageSend: UNAUTHENTICATED: Invalid client key[0m
+[OkHttp https://ws-server.olvid.io/...]02-22-09:29:37 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[OkHttp https://ws-server.olvid.io/...]02-22-09:30:11 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[OkHttp https://ws-server.olvid.io/...]02-22-09:30:41 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 20000ms.
+[OkHttp https://ws-server.olvid.io/...]02-22-09:31:01 INFO : Network detected (WebSocket connected), retrying all scheduled network jobs
+[grpc-default-worker-ELG-3-8]02-22-09:31:31 INFO : [36mNew grpc connection: (new count: 2)[0m
+[EXECUTOR-THREAD-5]02-22-09:31:31 INFO : [94mIdentityList[0m
+[EXECUTOR-THREAD-6]02-22-09:34:19 INFO : [94mClientKeyList[0m
+[EXECUTOR-THREAD-6]02-22-09:34:29 ERROR: [31mMessageSend: UNAUTHENTICATED: Invalid client key[0m
+[grpc-default-worker-ELG-3-7]02-22-09:37:12 INFO : [36mClosed grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-9]02-22-09:37:25 INFO : [36mNew grpc connection: (new count: 2)[0m
+[EXECUTOR-THREAD-7]02-22-09:37:25 ERROR: [31mMessageSend: UNAUTHENTICATED: Invalid client key[0m
+[EXECUTOR-THREAD-7]02-22-09:37:31 ERROR: [31mMessageSend: UNAUTHENTICATED: Invalid client key[0m
+[grpc-default-worker-ELG-3-9]02-22-09:38:56 INFO : [36mClosed grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-10]02-22-09:38:58 INFO : [36mNew grpc connection: (new count: 2)[0m
+[EXECUTOR-THREAD-8]02-22-09:39:00 INFO : [94mMessageSend[0m
+[grpc-default-worker-ELG-3-8]02-22-09:42:36 INFO : [36mClosed grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-10]02-22-09:49:28 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-11]02-22-09:49:30 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-11]02-22-09:56:46 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-12]02-22-09:57:20 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-12]02-22-09:58:24 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-1]02-22-09:58:29 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-9]02-22-10:09:45 INFO : [94mMessageSend[0m
+[EXECUTOR-THREAD-10]02-22-10:11:26 INFO : [94mMessageSend[0m
+[EXECUTOR-THREAD-11]02-22-10:20:54 INFO : [94mMessageSend[0m
+[EXECUTOR-THREAD-12]02-22-10:26:21 INFO : [94mMessageSend[0m
+[EXECUTOR-THREAD-13]02-22-10:28:55 INFO : [94mMessageSend[0m
+[grpc-default-worker-ELG-3-1]02-22-10:33:35 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-2]02-22-10:33:39 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-14]02-22-10:33:47 INFO : [94mMessageSend[0m
+[EXECUTOR-THREAD-14]02-22-10:34:20 INFO : [94mMessageSend[0m
+[grpc-default-worker-ELG-3-2]02-22-10:34:40 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[main]02-22-14:45:10 INFO : Found extra statements
+[main]02-22-14:45:10 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS outbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='outbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-22-14:45:10 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ai AFTER INSERT ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-22-14:45:10 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_au AFTER UPDATE ON outbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-22-14:45:10 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ad AFTER DELETE ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-22-14:45:10 INFO : Found extra statements
+[main]02-22-14:45:10 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS inbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='inbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-22-14:45:10 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ai AFTER INSERT ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-22-14:45:10 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_au AFTER UPDATE ON inbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-22-14:45:10 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ad AFTER DELETE ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-22-14:45:10 INFO : Found extra statements
+[main]02-22-14:45:10 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS owned_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='owned_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]02-22-14:45:10 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ai AFTER INSERT ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]02-22-14:45:10 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_au AFTER UPDATE ON owned_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]02-22-14:45:10 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ad AFTER DELETE ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]02-22-14:45:10 INFO : DbMigration: Start App Migration
+[main]02-22-14:45:10 INFO : DbMigration: Expected App Schema: VERSION_8
+[main]02-22-14:45:10 INFO : DbMigration: Current App Schema: VERSION_8
+[main]02-22-14:45:10 INFO : DbMigration: No need to perform migration
+[App-AsyncTaskExecutor-2]02-22-14:45:11 INFO : 0 outbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-22-14:45:11 INFO : 0 inbound message(s) to delete
+[App-AsyncTaskExecutor-2]02-22-14:45:11 INFO : 0 owned message(s) to delete
+[main]02-22-14:45:11 INFO : Clean 8 MessageRef
+[Engine-EngineNotificationPosting]02-22-14:45:11 INFO : 💾 BackupManager: New backup: /daemon/backups/0001/backup-1771771511379.bytes
+[Engine-ServerQueryCoordinator-0]02-22-14:45:11 INFO : ServerQueryOperation cancelled for reason 2
+[main]02-22-14:45:11 INFO : Started grpc server, listening on port 50051
+[grpc-default-worker-ELG-3-1]02-22-14:51:44 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-1]02-22-14:53:17 INFO : [94mMessageSend[0m
+[grpc-default-worker-ELG-3-1]02-22-14:53:21 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-2]02-22-14:53:23 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-1]02-22-14:53:25 INFO : [94mMessageSend[0m
+[grpc-default-worker-ELG-3-2]02-22-14:54:35 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-3]02-22-14:54:37 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-2]02-22-14:54:47 INFO : [94mMessageSend[0m
+[grpc-default-worker-ELG-3-3]02-22-15:17:32 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-4]02-22-15:19:26 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-3]02-22-15:19:29 INFO : [94mMessageSend[0m
+[grpc-default-worker-ELG-3-4]02-22-15:20:05 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-5]02-22-15:20:14 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-3]02-22-15:20:19 INFO : [94mMessageSend[0m
+[grpc-default-worker-ELG-3-5]02-22-15:20:22 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-6]02-22-15:20:28 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-7]02-22-15:20:31 INFO : [36mNew grpc connection: (new count: 2)[0m
+[grpc-default-worker-ELG-3-7]02-22-15:20:31 INFO : [36mClosed grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-3]02-22-15:20:35 INFO : [94mMessageSend[0m
+[grpc-default-worker-ELG-3-6]02-22-15:21:25 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-8]02-22-15:32:19 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-4]02-22-15:32:29 INFO : [94mMessageSend[0m
+[grpc-default-worker-ELG-3-8]02-22-15:32:41 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-9]02-22-15:32:44 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-4]02-22-15:32:46 INFO : [94mMessageSend[0m
+[grpc-default-worker-ELG-3-9]02-22-15:32:51 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-22-16:45:32 WARN : Websocket exception
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-22-16:45:32 WARN : java.net.SocketTimeoutException: sent ping but didn't receive pong within 20000ms (after 359 successful ping/pongs)
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-22-16:45:32 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 910ms.
+[OkHttp https://ws-server.olvid.io/...]02-22-16:45:33 INFO : Network detected (WebSocket connected), retrying all scheduled network jobs
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-22-18:45:53 WARN : Websocket exception
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-22-18:45:53 WARN : java.net.SocketTimeoutException: sent ping but didn't receive pong within 20000ms (after 359 successful ping/pongs)
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]02-22-18:45:53 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 643ms.
+[OkHttp https://ws-server.olvid.io/...]02-22-18:45:54 INFO : Network detected (WebSocket connected), retrying all scheduled network jobs
+[main]03-08-10:40:18 INFO : Found extra statements
+[main]03-08-10:40:18 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS outbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='outbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]03-08-10:40:18 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ai AFTER INSERT ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]03-08-10:40:18 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_au AFTER UPDATE ON outbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]03-08-10:40:18 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ad AFTER DELETE ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]03-08-10:40:18 INFO : Found extra statements
+[main]03-08-10:40:18 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS inbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='inbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]03-08-10:40:18 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ai AFTER INSERT ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]03-08-10:40:18 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_au AFTER UPDATE ON inbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]03-08-10:40:18 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ad AFTER DELETE ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]03-08-10:40:18 INFO : Found extra statements
+[main]03-08-10:40:18 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS owned_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='owned_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]03-08-10:40:18 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ai AFTER INSERT ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]03-08-10:40:18 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_au AFTER UPDATE ON owned_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]03-08-10:40:18 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ad AFTER DELETE ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]03-08-10:40:18 INFO : DbMigration: Start App Migration
+[main]03-08-10:40:18 INFO : DbMigration: Expected App Schema: VERSION_8
+[main]03-08-10:40:18 INFO : DbMigration: Current App Schema: VERSION_8
+[main]03-08-10:40:18 INFO : DbMigration: No need to perform migration
+[App-AsyncTaskExecutor-2]03-08-10:40:19 INFO : 0 outbound message(s) to delete
+[App-AsyncTaskExecutor-2]03-08-10:40:19 INFO : 0 inbound message(s) to delete
+[App-AsyncTaskExecutor-2]03-08-10:40:19 INFO : 0 owned message(s) to delete
+[main]03-08-10:40:19 INFO : Clean 8 MessageRef
+[Engine-EngineNotificationPosting]03-08-10:40:19 INFO : 💾 BackupManager: New backup: /daemon/backups/0001/backup-1772966419541.bytes
+[Engine-ServerQueryCoordinator-0]03-08-10:40:19 INFO : ServerQueryOperation cancelled for reason 3
+[Engine-ServerQueryCoordinator-0]03-08-10:40:19 INFO : ServerQueryOperation cancelled for reason 3
+[Engine-RegisterServerPushNotificationsCoordinator-0]03-08-10:40:19 INFO : RegisterPushNotificationOperation cancelled for reason 2
+[Engine-RegisterServerPushNotificationsCoordinator-0]03-08-10:40:19 INFO : RegisterPushNotificationOperation cancelled for reason 2
+[Engine-ServerQueryCoordinator-0]03-08-10:40:19 INFO : ServerQueryOperation cancelled for reason 3
+[Engine-ServerQueryCoordinator-0]03-08-10:40:19 INFO : ServerQueryOperation cancelled for reason 3
+[Engine-WellKnownDownloadCoordinator-0]03-08-10:40:19 INFO : Scheduling a Websocket cancel() for https://server.olvid.io in 500ms.
+[OkHttp https://ws-server.olvid.io/...]03-08-10:40:19 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 827ms.
+[Engine-WebsocketCoordinator-register-0]03-08-10:40:19 INFO : IdentityRegistrationOperation cancelled for reason 3
+[main]03-08-10:40:20 INFO : Started grpc server, listening on port 50051
+[Engine-WebsocketCoordinator-create-0]03-08-10:40:20 INFO : WebsocketCreationOperation cancelled for reason 1
+[Engine-DeviceDiscoveryTimer]03-08-10:40:24 INFO : Found 1 contacts with outdated device discovery. Starting corresponding deviceDiscoveryProtocols.
+[grpc-default-worker-ELG-3-1]03-08-10:41:30 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-1]03-08-10:55:25 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-2]03-08-10:58:49 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-2]03-08-10:58:52 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-3]03-08-10:58:58 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-3]03-08-11:01:27 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-4]03-08-11:01:27 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-4]03-08-11:01:30 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-5]03-08-11:02:02 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-5]03-08-11:02:31 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-6]03-08-11:02:36 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-6]03-08-11:03:18 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-7]03-08-11:04:26 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-7]03-08-11:05:18 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-8]03-08-11:05:21 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-8]03-08-11:05:33 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-9]03-08-11:05:37 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-9]03-08-11:06:40 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-10]03-08-11:09:26 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-10]03-08-11:09:37 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-11]03-08-11:09:41 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-11]03-08-11:15:04 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-12]03-08-11:15:05 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-12]03-08-11:15:10 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-1]03-08-11:15:10 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-1]03-08-11:15:20 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-2]03-08-11:15:25 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-2]03-08-11:17:15 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-3]03-08-11:17:21 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-1]03-08-11:17:23 INFO : [94mMessageSend[0m
+[grpc-default-worker-ELG-3-3]03-08-11:18:43 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-4]03-08-11:18:45 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-2]03-08-11:18:47 INFO : [94mMessageSend[0m
+[grpc-default-worker-ELG-3-4]03-08-11:21:17 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-5]03-08-11:21:26 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-5]03-08-11:22:29 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-6]03-08-11:22:35 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-3]03-08-11:22:47 INFO : [94mMessageSend[0m
+[EXECUTOR-THREAD-3]03-08-11:23:35 INFO : [94mMessageSend[0m
+[EXECUTOR-THREAD-3]03-08-11:23:59 INFO : [94mMessageSend[0m
+[EXECUTOR-THREAD-3]03-08-11:24:26 INFO : [94mMessageSend[0m
+[EXECUTOR-THREAD-3]03-08-11:24:46 INFO : [94mMessageSend[0m
+[EXECUTOR-THREAD-3]03-08-11:24:56 INFO : [94mMessageSend[0m
+[grpc-default-worker-ELG-3-6]03-08-12:08:08 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-7]03-08-12:08:16 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-4]03-08-12:08:17 INFO : [94mMessageSend[0m
+[grpc-default-worker-ELG-3-7]03-08-12:08:20 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]03-08-12:40:40 WARN : Websocket exception
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]03-08-12:40:40 WARN : java.net.SocketTimeoutException: sent ping but didn't receive pong within 20000ms (after 359 successful ping/pongs)
+[OkHttp WebSocket https://ws-server.olvid.io/... ping]03-08-12:40:40 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 562ms.
+[OkHttp https://ws-server.olvid.io/...]03-08-12:40:40 INFO : Network detected (WebSocket connected), retrying all scheduled network jobs
+[grpc-default-worker-ELG-3-8]03-08-13:25:34 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-5]03-08-13:25:37 INFO : [94mMessageSend[0m
+[grpc-default-worker-ELG-3-8]03-08-13:54:25 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-10]03-08-13:54:29 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-9]03-08-13:54:29 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-6]03-08-13:54:30 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-6]03-08-13:54:31 INFO : [94mMessageSend[0m
+[EXECUTOR-THREAD-7]03-08-13:55:48 ERROR: [31mIdentityGet: UNAUTHENTICATED: Invalid client key[0m
+[EXECUTOR-THREAD-7]03-08-13:56:03 ERROR: [31mIdentityGet: UNAUTHENTICATED: Invalid client key[0m
+[EXECUTOR-THREAD-7]03-08-13:56:22 ERROR: [31mIdentityGet: UNAUTHENTICATED: Invalid client key[0m
+[EXECUTOR-THREAD-7]03-08-13:56:46 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-7]03-08-13:56:46 INFO : [94mMessageSend[0m
+[EXECUTOR-THREAD-8]03-08-13:58:38 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-8]03-08-13:58:38 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-8]03-08-13:58:38 ERROR: [31mIdentityGet: UNAUTHENTICATED: Invalid client key[0m
+[EXECUTOR-THREAD-8]03-08-13:59:08 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-8]03-08-13:59:08 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-8]03-08-13:59:08 ERROR: [31mIdentityGet: UNAUTHENTICATED: Invalid client key[0m
+[EXECUTOR-THREAD-8]03-08-13:59:25 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-8]03-08-13:59:25 INFO : [94mMessageSend[0m
+[grpc-default-worker-ELG-3-10]03-08-14:00:14 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-9]03-08-14:00:14 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-12]03-08-14:00:35 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-11]03-08-14:00:35 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-9]03-08-14:01:16 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-9]03-08-14:01:34 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-9]03-08-14:01:46 ERROR: [31mIdentityGet: UNAUTHENTICATED: Invalid client key[0m
+[grpc-default-worker-ELG-3-12]03-08-14:04:03 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-11]03-08-14:04:03 INFO : [36mClosed grpc connection: (new count: 0)[0m
+[grpc-default-worker-ELG-3-1]03-08-14:04:11 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-2]03-08-14:04:11 INFO : [36mNew grpc connection: (new count: 2)[0m
+[EXECUTOR-THREAD-10]03-08-14:04:56 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-10]03-08-14:04:56 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-10]03-08-14:04:56 ERROR: [31mIdentityGet: UNAUTHENTICATED: Invalid client key[0m
+[EXECUTOR-THREAD-10]03-08-14:05:07 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-10]03-08-14:05:07 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-10]03-08-14:05:07 ERROR: [31mIdentityGet: UNAUTHENTICATED: Invalid client key[0m
+[EXECUTOR-THREAD-10]03-08-14:05:40 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-10]03-08-14:05:41 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-10]03-08-14:05:41 ERROR: [31mIdentityGet: UNAUTHENTICATED: Invalid client key[0m
+[grpc-default-worker-ELG-3-2]03-08-14:05:42 INFO : [36mClosed grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-1]03-08-14:05:42 INFO : [36mClosed grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-3]03-08-14:05:44 INFO : [36mNew grpc connection: (new count: 2)[0m
+[grpc-default-worker-ELG-3-4]03-08-14:05:44 INFO : [36mNew grpc connection: (new count: 2)[0m
+[EXECUTOR-THREAD-10]03-08-14:05:45 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-10]03-08-14:05:45 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-10]03-08-14:05:45 ERROR: [31mIdentityGet: UNAUTHENTICATED: Invalid client key[0m
+[EXECUTOR-THREAD-11]03-08-14:07:06 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-11]03-08-14:07:06 ERROR: [31mMessageSend: NOT_FOUND: Discussion not found[0m
+[EXECUTOR-THREAD-11]03-08-14:07:14 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-11]03-08-14:07:14 ERROR: [31mMessageSend: NOT_FOUND: Discussion not found[0m
+[grpc-default-worker-ELG-3-3]03-08-14:17:02 INFO : [36mClosed grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-4]03-08-14:17:02 INFO : [36mClosed grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-7]03-08-14:17:04 INFO : [36mNew grpc connection: (new count: 4)[0m
+[grpc-default-worker-ELG-3-6]03-08-14:17:04 INFO : [36mNew grpc connection: (new count: 2)[0m
+[grpc-default-worker-ELG-3-5]03-08-14:17:04 INFO : [36mNew grpc connection: (new count: 3)[0m
+[EXECUTOR-THREAD-12]03-08-14:17:06 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-12]03-08-14:17:06 INFO : [94mDiscussionGet[0m
+[EXECUTOR-THREAD-12]03-08-14:17:06 INFO : [94mMessageSend[0m
+[EXECUTOR-THREAD-13]03-08-14:20:26 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-13]03-08-14:20:26 ERROR: [31mDiscussionGet: NOT_FOUND: Discussion not found[0m
+[EXECUTOR-THREAD-13]03-08-14:20:39 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-13]03-08-14:20:39 ERROR: [31mDiscussionGet: NOT_FOUND: Discussion not found[0m
+[EXECUTOR-THREAD-13]03-08-14:20:55 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-13]03-08-14:20:55 INFO : [94mDiscussionGet[0m
+[EXECUTOR-THREAD-13]03-08-14:20:55 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-13]03-08-14:20:55 INFO : [94mDiscussionGet[0m
+[EXECUTOR-THREAD-13]03-08-14:20:55 ERROR: [31mIdentityGet: UNAUTHENTICATED: Invalid client key[0m
+[EXECUTOR-THREAD-13]03-08-14:21:17 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-13]03-08-14:21:17 INFO : [94mDiscussionGet[0m
+[EXECUTOR-THREAD-13]03-08-14:21:17 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-13]03-08-14:21:17 INFO : [94mDiscussionGet[0m
+[EXECUTOR-THREAD-13]03-08-14:21:17 ERROR: [31mIdentityGet: UNAUTHENTICATED: Invalid client key[0m
+[EXECUTOR-THREAD-13]03-08-14:21:17 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-13]03-08-14:21:17 ERROR: [31mDiscussionGet: NOT_FOUND: Discussion not found[0m
+[EXECUTOR-THREAD-13]03-08-14:21:25 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-13]03-08-14:21:25 INFO : [94mDiscussionGet[0m
+[EXECUTOR-THREAD-13]03-08-14:21:25 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-13]03-08-14:21:25 INFO : [94mDiscussionGet[0m
+[EXECUTOR-THREAD-13]03-08-14:21:25 ERROR: [31mIdentityGet: UNAUTHENTICATED: Invalid client key[0m
+[EXECUTOR-THREAD-13]03-08-14:21:25 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-13]03-08-14:21:25 ERROR: [31mDiscussionGet: NOT_FOUND: Discussion not found[0m
+[EXECUTOR-THREAD-13]03-08-14:21:42 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-13]03-08-14:21:42 INFO : [94mDiscussionGet[0m
+[EXECUTOR-THREAD-13]03-08-14:21:42 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-13]03-08-14:21:42 INFO : [94mDiscussionGet[0m
+[EXECUTOR-THREAD-13]03-08-14:21:42 ERROR: [31mIdentityGet: UNAUTHENTICATED: Invalid client key[0m
+[grpc-default-worker-ELG-3-6]03-08-14:22:05 INFO : [36mClosed grpc connection: (new count: 3)[0m
+[grpc-default-worker-ELG-3-5]03-08-14:22:05 INFO : [36mClosed grpc connection: (new count: 3)[0m
+[grpc-default-worker-ELG-3-7]03-08-14:22:05 INFO : [36mClosed grpc connection: (new count: 3)[0m
+[main]03-08-14:22:26 INFO : Found extra statements
+[main]03-08-14:22:26 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS outbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='outbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]03-08-14:22:26 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ai AFTER INSERT ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]03-08-14:22:26 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_au AFTER UPDATE ON outbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]03-08-14:22:26 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ad AFTER DELETE ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]03-08-14:22:26 INFO : Found extra statements
+[main]03-08-14:22:26 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS inbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='inbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]03-08-14:22:26 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ai AFTER INSERT ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]03-08-14:22:26 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_au AFTER UPDATE ON inbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]03-08-14:22:26 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ad AFTER DELETE ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]03-08-14:22:26 INFO : Found extra statements
+[main]03-08-14:22:26 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS owned_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='owned_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]03-08-14:22:26 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ai AFTER INSERT ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]03-08-14:22:26 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_au AFTER UPDATE ON owned_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]03-08-14:22:26 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ad AFTER DELETE ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]03-08-14:22:27 INFO : DbMigration: Start App Migration
+[main]03-08-14:22:27 INFO : DbMigration: Expected App Schema: VERSION_8
+[main]03-08-14:22:27 INFO : DbMigration: Current App Schema: VERSION_8
+[main]03-08-14:22:27 INFO : DbMigration: No need to perform migration
+[App-AsyncTaskExecutor-2]03-08-14:22:30 INFO : 0 outbound message(s) to delete
+[App-AsyncTaskExecutor-2]03-08-14:22:30 INFO : 0 inbound message(s) to delete
+[App-AsyncTaskExecutor-2]03-08-14:22:30 INFO : 0 owned message(s) to delete
+[main]03-08-14:22:30 INFO : Clean 14 MessageRef
+[Engine-EngineNotificationPosting]03-08-14:22:30 INFO : 💾 BackupManager: seed generated, enabling automatic backups
+[Engine-EngineNotificationPosting]03-08-14:22:31 INFO : 💾 BackupManager: New backup: /daemon/backups/0001/backup-1772979751016.bytes
+[main]03-08-14:22:33 INFO : Started grpc server, listening on port 50051
+[grpc-default-worker-ELG-3-1]03-08-14:24:02 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-2]03-08-14:24:02 INFO : [36mNew grpc connection: (new count: 2)[0m
+[grpc-default-worker-ELG-3-3]03-08-14:24:02 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-1]03-08-14:24:05 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-1]03-08-14:24:05 INFO : [94mDiscussionGet[0m
+[EXECUTOR-THREAD-1]03-08-14:24:05 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-1]03-08-14:24:05 INFO : [94mDiscussionGet[0m
+[EXECUTOR-THREAD-1]03-08-14:24:05 ERROR: [31mIdentityGet: UNAUTHENTICATED: Invalid client key[0m
+[EXECUTOR-THREAD-1]03-08-14:24:05 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-1]03-08-14:24:05 ERROR: [31mDiscussionGet: NOT_FOUND: Discussion not found[0m
+[EXECUTOR-THREAD-1]03-08-14:24:15 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-1]03-08-14:24:15 INFO : [94mDiscussionGet[0m
+[EXECUTOR-THREAD-1]03-08-14:24:15 INFO : [94mMessageSend[0m
+[grpc-default-worker-ELG-3-4]03-08-14:25:29 INFO : [36mNew grpc connection: (new count: 3)[0m
+[EXECUTOR-THREAD-2]03-08-14:25:29 INFO : [94mIdentityList[0m
+[EXECUTOR-THREAD-2]03-08-14:25:45 INFO : [94mDiscussionList[0m
+[Engine-EngineNotificationPosting]03-08-14:27:01 INFO : [94mGroupNewStandardGroup[0m
+[EXECUTOR-THREAD-3]03-08-14:27:06 INFO : [94mDiscussionList[0m
+[Engine-EngineNotificationPosting]03-08-14:29:01 INFO : 💾 BackupManager: New backup: /daemon/backups/0001/backup-1772980141340.bytes
+[grpc-default-worker-ELG-3-5]03-08-14:35:41 INFO : [36mNew grpc connection: (new count: 4)[0m
+[EXECUTOR-THREAD-4]03-08-14:35:41 INFO : [94mIdentityList[0m
+[grpc-default-worker-ELG-3-5]03-08-14:35:41 INFO : [36mClosed grpc connection: (new count: 3)[0m
+[grpc-default-worker-ELG-3-6]03-08-14:38:33 INFO : [36mNew grpc connection: (new count: 4)[0m
+[EXECUTOR-THREAD-5]03-08-14:38:33 ERROR: [31mGroupNewStandardGroup: NOT_FOUND: Identity not found[0m
+[grpc-default-worker-ELG-3-6]03-08-14:38:33 INFO : [36mClosed grpc connection: (new count: 3)[0m
+[grpc-default-worker-ELG-3-2]03-08-14:39:01 INFO : [36mClosed grpc connection: (new count: 2)[0m
+[grpc-default-worker-ELG-3-1]03-08-14:39:01 INFO : [36mClosed grpc connection: (new count: 2)[0m
+[grpc-default-worker-ELG-3-3]03-08-14:39:01 INFO : [36mClosed grpc connection: (new count: 2)[0m
+[main]03-08-14:50:59 INFO : Found extra statements
+[main]03-08-14:50:59 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS outbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='outbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]03-08-14:50:59 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ai AFTER INSERT ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]03-08-14:50:59 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_au AFTER UPDATE ON outbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO outbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]03-08-14:50:59 INFO : CREATE TRIGGER IF NOT EXISTS outbound_message_table_ad AFTER DELETE ON outbound_message_table BEGIN  INSERT INTO outbound_message_table_fts (`outbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]03-08-14:50:59 INFO : Found extra statements
+[main]03-08-14:50:59 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS inbound_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='inbound_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]03-08-14:50:59 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ai AFTER INSERT ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]03-08-14:50:59 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_au AFTER UPDATE ON inbound_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO inbound_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]03-08-14:50:59 INFO : CREATE TRIGGER IF NOT EXISTS inbound_message_table_ad AFTER DELETE ON inbound_message_table BEGIN  INSERT INTO inbound_message_table_fts (`inbound_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]03-08-14:50:59 INFO : Found extra statements
+[main]03-08-14:50:59 INFO : CREATE VIRTUAL TABLE IF NOT EXISTS owned_message_table_fts USING fts5(`body`, tokenize="unicode61 remove_diacritics 2", content='owned_message_table', content_rowid='gen_id');Executing : %s[0m
+[main]03-08-14:50:59 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ai AFTER INSERT ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END;Executing : %s[0m
+[main]03-08-14:50:59 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_au AFTER UPDATE ON owned_message_table FOR EACH ROW  WHEN  ( new.body IS NOT old.body ) BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); INSERT INTO owned_message_table_fts (`rowid`, `body`) VALUES (new.`gen_id`, new.`body`); END; Executing : %s[0m
+[main]03-08-14:50:59 INFO : CREATE TRIGGER IF NOT EXISTS owned_message_table_ad AFTER DELETE ON owned_message_table BEGIN  INSERT INTO owned_message_table_fts (`owned_message_table_fts`, `rowid`, `body`) VALUES ('delete', old.`gen_id`, old.`body`); END;Executing : %s[0m
+[main]03-08-14:50:59 INFO : DbMigration: Start App Migration
+[main]03-08-14:50:59 INFO : DbMigration: Expected App Schema: VERSION_8
+[main]03-08-14:50:59 INFO : DbMigration: Current App Schema: VERSION_8
+[main]03-08-14:50:59 INFO : DbMigration: No need to perform migration
+[App-AsyncTaskExecutor-2]03-08-14:51:02 INFO : 0 outbound message(s) to delete
+[App-AsyncTaskExecutor-2]03-08-14:51:02 INFO : 0 inbound message(s) to delete
+[App-AsyncTaskExecutor-2]03-08-14:51:02 INFO : 0 owned message(s) to delete
+[main]03-08-14:51:02 INFO : Clean 1 MessageRef
+[Engine-EngineNotificationPosting]03-08-14:51:02 INFO : 💾 BackupManager: seed generated, enabling automatic backups
+[Engine-EngineNotificationPosting]03-08-14:51:03 INFO : 💾 BackupManager: New backup: /daemon/backups/0001/backup-1772981463056.bytes
+[main]03-08-14:51:05 INFO : Started grpc server, listening on port 50051
+[grpc-default-worker-ELG-3-1]03-08-14:51:18 INFO : [36mNew grpc connection: (new count: 2)[0m
+[grpc-default-worker-ELG-3-2]03-08-14:51:18 INFO : [36mNew grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-3]03-08-14:51:18 INFO : [36mNew grpc connection: (new count: 1)[0m
+[EXECUTOR-THREAD-1]03-08-14:51:18 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-1]03-08-14:51:19 INFO : [94mDiscussionGet[0m
+[EXECUTOR-THREAD-1]03-08-14:51:19 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-1]03-08-14:51:19 INFO : [94mDiscussionGet[0m
+[EXECUTOR-THREAD-1]03-08-14:51:19 ERROR: [31mIdentityGet: UNAUTHENTICATED: Invalid client key[0m
+[EXECUTOR-THREAD-1]03-08-14:51:19 INFO : [94mIdentityGet[0m
+[EXECUTOR-THREAD-1]03-08-14:51:19 ERROR: [31mDiscussionGet: NOT_FOUND: Discussion not found[0m
+[grpc-default-worker-ELG-3-4]03-08-15:04:29 INFO : [36mNew grpc connection: (new count: 3)[0m
+[EXECUTOR-THREAD-2]03-08-15:04:29 INFO : Scheduling a Websocket cancel() for https://server.olvid.io in 500ms.
+[OkHttp https://ws-server.olvid.io/...]03-08-15:04:29 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 594ms.
+[Engine-EngineNotificationPosting]03-08-15:04:29 ERROR: [31mownCapabilitiesUpdated: cannot find owned identity in db[0m
+[Engine-RegisterServerPushNotificationsCoordinator-0]03-08-15:04:29 INFO : RegisterPushNotificationOperation cancelled for reason 2
+[EXECUTOR-THREAD-2]03-08-15:04:29 INFO : [94mIdentityNew[0m
+[OkHttp https://ws-server.olvid.io/...]03-08-15:04:29 INFO : Network detected (WebSocket connected), retrying all scheduled network jobs
+[Engine-WebsocketCoordinator-create-0]03-08-15:04:29 INFO : WebsocketCreationOperation cancelled for reason 1
+[Engine-WebsocketCoordinator-register-0]03-08-15:04:29 INFO : IdentityRegistrationOperation cancelled for reason 3
+[grpc-default-worker-ELG-3-4]03-08-15:04:29 INFO : [36mClosed grpc connection: (new count: 2)[0m
+[Engine-EngineNotificationPosting]03-08-15:04:29 INFO : 💾 BackupManager: New backup: /daemon/backups/0001/backup-1772982269704.bytes
+[grpc-default-worker-ELG-3-5]03-08-15:04:35 INFO : [36mNew grpc connection: (new count: 3)[0m
+[EXECUTOR-THREAD-2]03-08-15:04:35 INFO : [94mIdentityList[0m
+[EXECUTOR-THREAD-2]03-08-15:04:39 INFO : Scheduling a Websocket cancel() for https://server.olvid.io in 500ms.
+[OkHttp https://ws-server.olvid.io/...]03-08-15:04:39 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 735ms.
+[Engine-EngineNotificationPosting]03-08-15:04:39 ERROR: [31mownCapabilitiesUpdated: cannot find owned identity in db[0m
+[OkHttp https://ws-server.olvid.io/...]03-08-15:04:39 INFO : Network detected (WebSocket connected), retrying all scheduled network jobs
+[Engine-WebsocketCoordinator-create-0]03-08-15:04:39 INFO : WebsocketCreationOperation cancelled for reason 1
+[Engine-WebsocketCoordinator-register-0]03-08-15:04:39 INFO : IdentityRegistrationOperation cancelled for reason 3
+[Engine-RegisterServerPushNotificationsCoordinator-0]03-08-15:04:40 INFO : RegisterPushNotificationOperation cancelled for reason 2
+[EXECUTOR-THREAD-2]03-08-15:04:40 INFO : [94mIdentityNew[0m
+[EXECUTOR-THREAD-3]03-08-15:04:40 INFO : [94mClientKeyNew[0m
+[Engine-EngineNotificationPosting]03-08-15:04:40 INFO : 💾 BackupManager: New backup: /daemon/backups/0001/backup-1772982280101.bytes
+[grpc-default-worker-ELG-3-5]03-08-15:05:24 INFO : [36mClosed grpc connection: (new count: 2)[0m
+[grpc-default-worker-ELG-3-6]03-08-15:05:30 INFO : [36mNew grpc connection: (new count: 3)[0m
+[EXECUTOR-THREAD-3]03-08-15:05:30 INFO : Scheduling a Websocket cancel() for https://server.olvid.io in 500ms.
+[OkHttp https://ws-server.olvid.io/...]03-08-15:05:30 INFO : Scheduling a Websocket Connection for https://server.olvid.io in 669ms.
+[OkHttp https://ws-server.olvid.io/...]03-08-15:05:30 INFO : Network detected (WebSocket connected), retrying all scheduled network jobs
+[Engine-WebsocketCoordinator-create-0]03-08-15:05:30 INFO : WebsocketCreationOperation cancelled for reason 1
+[Engine-WebsocketCoordinator-register-0]03-08-15:05:30 INFO : IdentityRegistrationOperation cancelled for reason 3
+[Engine-RegisterServerPushNotificationsCoordinator-0]03-08-15:05:30 INFO : RegisterPushNotificationOperation cancelled for reason 2
+[EXECUTOR-THREAD-3]03-08-15:05:30 INFO : [94mIdentityNew[0m
+[grpc-default-worker-ELG-3-6]03-08-15:05:30 INFO : [36mClosed grpc connection: (new count: 2)[0m
+[Engine-EngineNotificationPosting]03-08-15:05:30 INFO : 💾 BackupManager: New backup: /daemon/backups/0001/backup-1772982330939.bytes
+[grpc-default-worker-ELG-3-7]03-08-15:05:32 INFO : [36mNew grpc connection: (new count: 3)[0m
+[EXECUTOR-THREAD-3]03-08-15:05:32 INFO : [94mClientKeyList[0m
+[grpc-default-worker-ELG-3-7]03-08-15:05:32 INFO : [36mClosed grpc connection: (new count: 2)[0m
+[grpc-default-worker-ELG-3-8]03-08-15:05:33 INFO : [36mNew grpc connection: (new count: 3)[0m
+[EXECUTOR-THREAD-3]03-08-15:05:33 ERROR: [31mGroupNewStandardGroup: NOT_FOUND: Identity not found[0m
+[grpc-default-worker-ELG-3-8]03-08-15:05:33 INFO : [36mClosed grpc connection: (new count: 2)[0m
+[grpc-default-worker-ELG-3-1]03-08-15:05:45 INFO : [36mClosed grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-3]03-08-15:05:45 INFO : [36mClosed grpc connection: (new count: 1)[0m
+[grpc-default-worker-ELG-3-2]03-08-15:05:45 INFO : [36mClosed grpc connection: (new count: 1)[0m
