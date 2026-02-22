@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO webhooks (name, description, secret_key, olvid_discussion_id, olvid_identity_key, created_at)\n            VALUES ( $1, $2, $3, $4, $5, $6 )\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Text",
+        "Uuid",
+        "Int4",
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d66ffd8ac99798685a43f657e8bc46f653237ef86366d1d2f3075f655e2f9f0a"
+}

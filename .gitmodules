@@ -1,0 +1,3 @@
+[submodule "proto/Olvid-Bot-Protobuf"]
+	path = proto/Olvid-Bot-Protobuf
+	url = https://github.com/olvid-io/Olvid-Bot-Protobuf
