@@ -15,7 +15,7 @@ jobs:
 
     - name: Install needed dependencies
       run: |
-        apt-get install protobuf-compiler
+        sudo apt-get install protobuf-compiler
         cargo install --locked hurl
 
     - name: Setup docker compose stack
