@@ -13,10 +13,9 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: Setup docker-compose stack
-      run: docker-compose up -d
+    - name: Setup docker compose stack
       run: docker compose up -d
-
+      
     - name: Build
       run: cargo build --verbose
       
