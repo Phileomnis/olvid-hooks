@@ -13,9 +13,14 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
+    - name: Install needed dependencies
+      run: |
+        apt-get install protobuf-compiler
+        cargo install --locked hurl
+
     - name: Setup docker compose stack
       run: docker compose up -d
-      
+
     - name: Build
       run: cargo build --verbose
       
