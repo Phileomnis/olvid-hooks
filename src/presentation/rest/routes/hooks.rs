@@ -1,4 +1,4 @@
-use std::{sync::Arc, usize};
+use std::{sync::Arc};
 
 use crate::{AppState, application, config::AppConfig, domain::entities::webhook::WebhookEntity};
 use axum::{
@@ -121,14 +121,9 @@ async fn verify_signature_if_needed(app_config: &AppConfig, headers: HeaderMap, 
 
         let mut timestamp: Option<u64> = None;
         if let Some(timestamp_header) = &app_config.timestamp_http_header {
-            let ts = headers
-                .get(timestamp_header)
-                .and_then(|header| Some(u64::from_be_bytes(header.as_bytes().try_into().unwrap())))
-                .ok_or(WebhookError::DataMissing("TIMESTAMP HEADER".to_string()))?;
+            timestamp = headers.get(timestamp_header).map(|header| u64::from_be_bytes(header.as_bytes().try_into().unwrap()));
 
-            timestamp = Some(ts);
-
-            message_to_verify = format!("{}:{}", ts, message_to_verify);
+            message_to_verify = format!("{}:{}", timestamp.unwrap(), message_to_verify);
         }
 
         let signature = headers.get(signature_http_header).ok_or(WebhookError::DataMissing("SIGNATURE HEADER".to_string()))?;

@@ -80,7 +80,7 @@ impl OlvidDaemonClient {
         let response = self.grpc_identity_client.identity_get(request).await?;
         let identity = response.into_inner().identity;
 
-        Ok(identity.map_or(false, |id| id.id != 0))
+        Ok(identity.is_some_and(|id| id.id != 0))
     }
 
     pub async fn discussion_exists(&mut self, client_key: Uuid, discussion_id: u64) -> Result<bool, InfrastructureError> {
@@ -90,7 +90,7 @@ impl OlvidDaemonClient {
         let response = self.grprc_discussion_client.discussion_get(request).await?;
         let discussion = response.into_inner().discussion;
 
-        Ok(discussion.map_or(false, |discussion| discussion.id != 0))
+        Ok(discussion.is_some_and(|discussion| discussion.id != 0))
     }
 
     fn append_client_key_to_request<T>(mut request: tonic::Request<T>, client_key: Uuid) -> tonic::Request<T> {

@@ -43,7 +43,7 @@ pub async fn create_webhook(
         return Err(WebhookError::DiscussionNotExists);
     } 
 
-    let mut transaction = pool.begin().await.map_err(|err| InfrastructureError::Database(err))?;
+    let mut transaction = pool.begin().await.map_err(InfrastructureError::Database)?;
 
     let generated_webhook_key = Uuid::new_v4();
 
@@ -58,7 +58,7 @@ pub async fn create_webhook(
 
     let persisted_webhook = webhook_to_persist.save(&mut transaction).await?;
 
-    transaction.commit().await.map_err(|err| InfrastructureError::Database(err))?;
+    transaction.commit().await.map_err(InfrastructureError::Database)?;
 
     Ok(persisted_webhook)
 }
@@ -69,7 +69,7 @@ pub async fn trigger_webhook(
     webhook_secret_key: Uuid,
     content: String,
 ) -> Result<(), WebhookError> {
-    let mut transaction = pool.begin().await.map_err(|err| InfrastructureError::Database(err))?;
+    let mut transaction = pool.begin().await.map_err(InfrastructureError::Database)?;
 
     let maybe_webhook_to_trigger =
         Webhook::find_by_secret_key(&mut transaction, webhook_secret_key).await?;
@@ -85,7 +85,7 @@ pub async fn trigger_webhook(
         webhook_to_trigger.discussion_id
     );
 
-    let _ = olvid_daemon_client
+    olvid_daemon_client
         .send_message(
             webhook_to_trigger.olvid_identity_key,
             webhook_to_trigger.discussion_id,
@@ -93,7 +93,7 @@ pub async fn trigger_webhook(
         )
         .await?;
 
-    transaction.commit().await.map_err(|err| InfrastructureError::Database(err))?;
+    transaction.commit().await.map_err(InfrastructureError::Database)?;
 
     Ok(())
 }
