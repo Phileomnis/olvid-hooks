@@ -1,6 +1,11 @@
 services:
   daemon:
     image: olvid/bot-daemon:1.5.0
+    healthcheck:
+      test: bash -c "exec 6<> /dev/tcp/localhost/50051"
+      interval: 5s
+      timeout: 5s
+      retries: 5
     environment:
       - OLVID_ADMIN_CLIENT_KEY_CLI=a1312e56-a5b7-4d11-a63d-3e600f4f10d2
     ports:
@@ -10,25 +15,36 @@ services:
   cli:
     image: olvid/bot-python-runner:1.5.0
     entrypoint: "olvid-cli"
+    healthcheck:
+      test: ["CMD", "olvid-cli", "identity", "get"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
     environment:
       - OLVID_ADMIN_CLIENT_KEY=a1312e56-a5b7-4d11-a63d-3e600f4f10d2
       - OLVID_DAEMON_TARGET=daemon:50051
     stdin_open: true
     tty: true
     profiles: ["cli"]
-  grafana:
-    image: grafana/grafana-enterprise
-    container_name: grafana
-    restart: unless-stopped
-    ports:
-      - '3000:3000'
-    network_mode: "host"
-    environment:
-      - GF_SECURITY_ADMIN_USER=admin
-      - GF_SECURITY_ADMIN_PASSWORD=admin
+    
+  # grafana:
+  #   image: grafana/grafana-enterprise
+  #   container_name: grafana
+  #   restart: unless-stopped
+  #   ports:
+  #     - '3000:3000'
+  #   network_mode: "host"
+  #   environment:
+  #     - GF_SECURITY_ADMIN_USER=admin
+  #     - GF_SECURITY_ADMIN_PASSWORD=admin
   db:
     image: postgres
     restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U root -d olvid_hooks"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
     # set shared memory limit when using docker compose
     shm_size: 128mb
     ports:
@@ -37,3 +53,16 @@ services:
       POSTGRES_USER: root
       POSTGRES_PASSWORD: root
       POSTGRES_DB: olvid_hooks
+  olvid_webhooks:
+    image: phileomnis/olvid-webhooks:latest
+    container_name: olvid_webhooks_app
+    ports:
+      - 3000:8080
+    depends_on:
+      db:
+        condition: service_healthy
+      daemon:
+        condition: service_healthy
+    environment:
+      - DATABASE_URL=postgres://root:root@db/olvid_hooks
+      - OLVID_DAEMON_URL=http://daemon:50051

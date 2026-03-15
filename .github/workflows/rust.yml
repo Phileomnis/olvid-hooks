@@ -10,20 +10,21 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      SQLX_OFFLINE: true
     steps:
-    - uses: actions/checkout@v4
-      with:
-        submodules: recursive
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
 
-    - name: Install needed dependencies
-      run: |
-        sudo apt-get install protobuf-compiler
-        cargo install --locked hurl
+      - name: Build and export
+        uses: docker/build-push-action@v7
+        with:
+          tags: phileomnis/olvid-webhooks:latest
+          outputs: type=docker,dest=${{ runner.temp }}/olvid-webhooks.tar
 
-    - name: Build
-      run: cargo build --verbose
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: olvid-webhooks
+          path: ${{ runner.temp }}/olvid-webhooks.tar
 
   test:
     runs-on: ubuntu-latest
@@ -33,15 +34,17 @@ jobs:
       with:
         submodules: recursive
 
+    - name: Download artifact
+      uses: actions/download-artifact@v4
+      with:
+          name: olvid-webhooks
+          path: ${{ runner.temp }}
+
     - name: Install needed dependencies
       run: |
-        sudo apt-get install protobuf-compiler
         cargo install --locked hurl
 
-    - name: Setup docker compose stack
-      run: docker compose up -d
+    - uses: extractions/setup-just@v3
       
     - name: Run tests
-      run: |
-        ./tests/before.sh
-        hurl --test tests/rest/*.hurl --variables-file ./tests/variables.hurl
+      run: just test
