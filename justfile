@@ -7,6 +7,7 @@ build:
 infra-up:
     docker compose up -d
 
+# Stop all infrastructure dependencies
 infra-down:
     docker compose down
 
