@@ -11,10 +11,8 @@ use olvid_webhooks::{
 #[tokio::main]
 async fn main() -> Result<(), anyhow::Error> {
     tracing_subscriber::fmt::init();
-    
-    dotenv::dotenv().ok();
 
-    // env_logger::init();
+    dotenv::dotenv().ok();
 
     let config = AppConfig::parse();
 
