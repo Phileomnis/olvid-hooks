@@ -1,10 +1,17 @@
 use tonic::{metadata::MetadataValue, transport::Channel};
 use uuid::Uuid;
 
-use crate::infrastructure::{InfrastructureError, olvid_daemon::olvid::daemon::{
-    command::v1::{DiscussionGetRequest, IdentityGetRequest, MessageSendRequest},
-    services::v1::{discussion_command_service_client::DiscussionCommandServiceClient, identity_command_service_client::IdentityCommandServiceClient, message_command_service_client::MessageCommandServiceClient},
-}};
+use crate::infrastructure::{
+    InfrastructureError,
+    olvid_daemon::olvid::daemon::{
+        command::v1::{DiscussionGetRequest, IdentityGetRequest, MessageSendRequest},
+        services::v1::{
+            discussion_command_service_client::DiscussionCommandServiceClient,
+            identity_command_service_client::IdentityCommandServiceClient,
+            message_command_service_client::MessageCommandServiceClient,
+        },
+    },
+};
 
 pub mod olvid {
     pub mod daemon {
@@ -30,21 +37,23 @@ pub mod olvid {
 pub struct OlvidDaemonClient {
     gprc_message_client: MessageCommandServiceClient<Channel>,
     grpc_identity_client: IdentityCommandServiceClient<Channel>,
-    grprc_discussion_client: DiscussionCommandServiceClient<Channel>
+    grprc_discussion_client: DiscussionCommandServiceClient<Channel>,
 }
 
 impl OlvidDaemonClient {
     const GRPC_DAEMON_KEY_HEADER: &str = "daemon-client-key";
 
     pub async fn init(daemon_url: &str) -> Result<Self, tonic::transport::Error> {
-        let message_client: MessageCommandServiceClient<Channel> = MessageCommandServiceClient::connect(daemon_url.to_string()).await?;
+        let message_client: MessageCommandServiceClient<Channel> =
+            MessageCommandServiceClient::connect(daemon_url.to_string()).await?;
         let identity_client = IdentityCommandServiceClient::connect(daemon_url.to_string()).await?;
-        let discussion_client = DiscussionCommandServiceClient::connect(daemon_url.to_string()).await?;
+        let discussion_client =
+            DiscussionCommandServiceClient::connect(daemon_url.to_string()).await?;
 
         Ok(Self {
             gprc_message_client: message_client,
             grpc_identity_client: identity_client,
-            grprc_discussion_client: discussion_client
+            grprc_discussion_client: discussion_client,
         })
     }
 
@@ -83,7 +92,11 @@ impl OlvidDaemonClient {
         Ok(identity.is_some_and(|id| id.id != 0))
     }
 
-    pub async fn discussion_exists(&mut self, client_key: Uuid, discussion_id: u64) -> Result<bool, InfrastructureError> {
+    pub async fn discussion_exists(
+        &mut self,
+        client_key: Uuid,
+        discussion_id: u64,
+    ) -> Result<bool, InfrastructureError> {
         let mut request = tonic::Request::new(DiscussionGetRequest { discussion_id });
         request = Self::append_client_key_to_request(request, client_key);
 
@@ -93,9 +106,12 @@ impl OlvidDaemonClient {
         Ok(discussion.is_some_and(|discussion| discussion.id != 0))
     }
 
-    fn append_client_key_to_request<T>(mut request: tonic::Request<T>, client_key: Uuid) -> tonic::Request<T> {
+    fn append_client_key_to_request<T>(
+        mut request: tonic::Request<T>,
+        client_key: Uuid,
+    ) -> tonic::Request<T> {
         let header_value: MetadataValue<_> = client_key.to_string().parse().unwrap();
-        
+
         request
             .metadata_mut()
             .insert(Self::GRPC_DAEMON_KEY_HEADER, header_value.clone());
@@ -103,4 +119,3 @@ impl OlvidDaemonClient {
         request
     }
 }
-

@@ -5,7 +5,7 @@ use tower_http::trace::TraceLayer;
 
 use crate::{AppState, presentation::rest::routes::hooks::hooks_v1_router};
 
-mod hooks;
+pub mod hooks;
 
 pub fn router(state: Arc<AppState>) -> Router {
     Router::new()

@@ -1,5 +1,5 @@
 # Create webhook without description
-POST http://localhost:8080/hooks/v1
+POST http://localhost:{{ APPLICATION_PORT }}/hooks/v1
 {
     "name": "Test Name",
     "olvid_discussion_id": {{ OLVID_DISCUSSION_ID }},
@@ -13,7 +13,7 @@ jsonpath "$.discussion_id" == {{ OLVID_DISCUSSION_ID }}
 jsonpath "$.endpoint_path" matches "/hooks/v1/*"
 
 # Create webhook with description
-POST http://localhost:8080/hooks/v1
+POST http://localhost:{{ APPLICATION_PORT }}/hooks/v1
 {
     "name": "Test Name",
     "description": "Simple description",
@@ -28,7 +28,7 @@ jsonpath "$.discussion_id" == {{ OLVID_DISCUSSION_ID }}
 jsonpath "$.endpoint_path" matches "/hooks/v1/*"
 
 # Create webhook with a non existing identity
-POST http://localhost:8080/hooks/v1
+POST http://localhost:{{ APPLICATION_PORT }}/hooks/v1
 {
     "name": "Test Name",
     "olvid_discussion_id": {{ OLVID_DISCUSSION_ID }},
@@ -39,7 +39,7 @@ HTTP 404
 jsonpath "$.error" == "Provided identity does not exist"
 
 # Create webhook with a non existing discussion
-POST http://localhost:8080/hooks/v1
+POST http://localhost:{{ APPLICATION_PORT }}/hooks/v1
 {
     "name": "Test Name",
     "olvid_discussion_id": 42,

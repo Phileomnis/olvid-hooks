@@ -1,0 +1,54 @@
+services:
+  olvid_daemon:
+    image: olvid/bot-daemon:1.5.0
+    healthcheck:
+      test: bash -c "exec 6<> /dev/tcp/localhost/50051"
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    environment:
+      - OLVID_ADMIN_CLIENT_KEY_CLI=a1312e56-a5b7-4d11-a63d-3e600f4f10d2
+
+  cli:
+    image: olvid/bot-python-runner:1.5.0
+    entrypoint: "olvid-cli"
+    healthcheck:
+      test: ["CMD", "olvid-cli", "identity", "get"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    environment:
+      - OLVID_ADMIN_CLIENT_KEY=a1312e56-a5b7-4d11-a63d-3e600f4f10d2
+      - OLVID_DAEMON_TARGET=olvid_daemon:50051
+    stdin_open: true
+    tty: true
+    profiles: ["cli"]
+    
+  db:
+    image: postgres
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U root -d olvid_hooks"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: olvid_hooks
+      
+  olvid_webhooks:
+    image: phileomnis/olvid-webhooks:latest
+    container_name: olvid_webhooks_app
+    ports:
+      - 3000:8080
+    depends_on:
+      db:
+        condition: service_healthy
+      olvid_daemon:
+        condition: service_healthy
+    environment:
+      - DATABASE_URL=postgres://root:root@db:5432/olvid_hooks
+      - OLVID_DAEMON_URL=http://olvid_daemon:50051
+    volumes:
+      - ./target/debug/olvid-webhooks:/usr/local/bin/olvid-webhooks
