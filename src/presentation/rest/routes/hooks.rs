@@ -11,6 +11,7 @@ use hyper::HeaderMap;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 use thiserror::Error;
+use tracing::debug;
 use uuid::Uuid;
 
 use crate::{AppState, application, config::AppConfig, domain::entities::webhook::WebhookEntity};
@@ -128,7 +129,7 @@ async fn verify_signature_if_needed(
     body: String,
 ) -> Result<(), WebhookError> {
     if let Some(signature_http_header) = &app_config.signature_http_header {
-        log::debug!("Verifying signature of incoming webhook...");
+        debug!("Verifying signature of incoming webhook...");
 
         let mut message_to_verify = body.clone();
 

@@ -1,5 +1,6 @@
 use chrono::Utc;
 use thiserror::Error;
+use tracing::{info, warn};
 use uuid::Uuid;
 
 use crate::{
@@ -29,7 +30,7 @@ pub async fn create_webhook(
     discussion_id: u64,
     olvid_identity_key: Uuid,
 ) -> Result<WebhookEntity, WebhookError> {
-    log::info!("Creating webhook {:}", name);
+    info!("Creating webhook {:}", name);
 
     // Verify that provided olvid identity exists in daemon before persisting webhook
     if !olvid_daemon_client
@@ -37,7 +38,7 @@ pub async fn create_webhook(
         .await
         .unwrap_or(false)
     {
-        log::warn!("Could not create webhook: provided Olvid identity does not exist");
+        warn!("Could not create webhook: provided Olvid identity does not exist");
 
         return Err(WebhookError::IdentityNotExists);
     }
@@ -48,7 +49,7 @@ pub async fn create_webhook(
         .await
         .unwrap_or(false)
     {
-        log::warn!(
+        warn!(
             "Could not create webhook: provided olvid discussion ({}) does not exist",
             discussion_id
         );
@@ -96,7 +97,7 @@ pub async fn trigger_webhook(
 
     let webhook_to_trigger = maybe_webhook_to_trigger.unwrap();
 
-    log::info!(
+    info!(
         "Triggering webhook to discussion {}",
         webhook_to_trigger.discussion_id
     );
