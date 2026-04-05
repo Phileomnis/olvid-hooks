@@ -1,4 +1,5 @@
 use tonic::{metadata::MetadataValue, transport::Channel};
+use tracing::debug;
 use uuid::Uuid;
 
 use crate::infrastructure::{
@@ -63,7 +64,7 @@ impl OlvidDaemonClient {
         discussion_id: u64,
         content: String,
     ) -> Result<(), InfrastructureError> {
-        log::debug!("Sending message to olvid daemon...");
+        debug!("Sending message to olvid daemon...");
 
         let mut request = tonic::Request::new(MessageSendRequest {
             discussion_id,
@@ -77,7 +78,7 @@ impl OlvidDaemonClient {
 
         let _ = self.gprc_message_client.message_send(request).await?;
 
-        log::debug!("Sent message to olvid daemon");
+        debug!("Sent message to olvid daemon");
 
         Ok(())
     }
