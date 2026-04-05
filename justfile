@@ -11,12 +11,19 @@ infra-up:
 infra-down:
     docker compose down
 
-test port="3000": infra-up
+# Will run integration tests
+test port="3000": build _infra-up-test && _infra-down-test
     ./tests/before.sh
-    hurl --test tests/rest/*.hurl --variables-file ./tests/variables.hurl --variable APPLICATION_PORT={{port}}
+    hurl --test tests/e2e/*.hurl --variables-file ./tests/variables.hurl --variable APPLICATION_PORT={{port}}
 
 run port="8080":
 	RUST_LOG=debug cargo run -p olvid-webhooks
 
 build-docker-image:
     docker build -t phileomnis/olvid-webhooks .
+
+_infra-up-test:
+    docker compose --file docker-compose.test.yml up -d
+
+_infra-down-test:
+    docker compose --file docker-compose.test.yml down

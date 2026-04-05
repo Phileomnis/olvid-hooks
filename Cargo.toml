@@ -3,6 +3,13 @@ name = "olvid-webhooks"
 version = "0.1.0"
 edition = "2024"
 
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+path = "src/main.rs"
+name = "olvid-webhooks"
+
 [dependencies]
 axum = "0.8.8"
 tokio = { version = "1.38", features = ["full"] }
@@ -12,7 +19,6 @@ tonic-prost = "*"
 log = "0.4.29"
 env_logger = "0.11.8"
 futures = "0.3.31"
-tower = "0.4"
 tower-http = { version = "0.5", features = ["trace"] }
 chrono = "0.4.43"
 serde = { version = "1.0", features = ["derive"] }
@@ -27,6 +33,13 @@ hmac = "0.12.1"
 sha2 = "0.10.9"
 hyper = "1.8.1"
 hex = "0.4.3"
+anyhow = "1.0.102"
 
 [build-dependencies]
 tonic-prost-build = "*"
+
+[dev-dependencies]
+mime = "0.3.17"
+testcontainers = { version = "0.27.2", features = ["host-port-exposure", "docker-compose"] }
+testcontainers-modules = { version = "0.15.0", features = ["postgres"] }
+tower = { version = "0.5.2", features = ["util"] }

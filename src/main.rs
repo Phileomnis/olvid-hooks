@@ -1,25 +1,15 @@
-use std::{sync::Arc, time::Duration};
+use std::{sync::Arc};
 
 use clap::Parser;
-use sqlx::{Pool, Postgres, postgres::PgPoolOptions};
-
-use crate::{config::AppConfig, infrastructure::olvid_daemon};
-
-mod application;
-mod domain;
-mod infrastructure;
-mod presentation;
-mod config;
-
-#[derive(Clone)]
-pub struct AppState {
-    pg_pool: Pool<Postgres>,
-    olvid_daemon_client: olvid_daemon::OlvidDaemonClient,
-    app_config: AppConfig
-}
+use olvid_webhooks::{
+    AppState,
+    config::AppConfig,
+    infrastructure::{self, olvid_daemon},
+    presentation,
+};
 
 #[tokio::main]
-async fn main() {
+async fn main() -> Result<(), anyhow::Error> {
     dotenv::dotenv().ok();
 
     env_logger::init();
@@ -27,10 +17,7 @@ async fn main() {
     let config = AppConfig::parse();
 
     // set up connection pool
-    let pool = PgPoolOptions::new()
-        .max_connections(5)
-        .acquire_timeout(Duration::from_secs(3))
-        .connect(&config.database_url)
+    let pool = infrastructure::postgres::init_pool(&config.database_url)
         .await
         .expect("PostgreSQL database should be reachable");
 
@@ -39,14 +26,17 @@ async fn main() {
     let olvid_daemon_client = olvid_daemon::OlvidDaemonClient::init(&config.olvid_daemon_url)
         .await
         .expect("Olvid Daemon should be up and reachable");
+
     let app_state = AppState {
         pg_pool: pool,
         olvid_daemon_client,
-        app_config: config
+        app_config: config,
     };
 
     let app = presentation::rest::routes::router(Arc::new(app_state));
     let listener = tokio::net::TcpListener::bind("0.0.0.0:8080").await.unwrap();
 
-    axum::serve(listener, app).await.unwrap();
+    let _ = axum::serve(listener, app).await;
+
+    Ok(())
 }

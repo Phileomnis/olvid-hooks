@@ -1,14 +1,19 @@
-use std::{sync::Arc};
+use std::sync::Arc;
 
-use crate::{AppState, application, config::AppConfig, domain::entities::webhook::WebhookEntity};
 use axum::{
-    Json, Router, extract::{Path, State}, http::{StatusCode}, response::{IntoResponse, Response}, routing::post
+    Json, Router,
+    extract::{Path, State},
+    http::StatusCode,
+    response::{IntoResponse, Response},
+    routing::{post},
 };
 use hyper::HeaderMap;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 use thiserror::Error;
 use uuid::Uuid;
+
+use crate::{AppState, application, config::AppConfig, domain::entities::webhook::WebhookEntity};
 
 pub fn hooks_v1_router() -> Router<Arc<AppState>> {
     Router::new()
@@ -25,7 +30,7 @@ enum WebhookError {
     #[error("Auth failed")]
     Auth,
     #[error("Please provide: {0}")]
-    DataMissing(String)
+    DataMissing(String),
 }
 
 impl IntoResponse for WebhookError {
@@ -44,7 +49,11 @@ impl IntoResponse for WebhookError {
 impl From<application::webhooks::WebhookError> for WebhookError {
     fn from(value: application::webhooks::WebhookError) -> Self {
         match value {
-            application::webhooks::WebhookError::NotFound | application::webhooks::WebhookError::IdentityNotExists | application::webhooks::WebhookError::DiscussionNotExists => Self::NotFound(value.to_string()),
+            application::webhooks::WebhookError::NotFound
+            | application::webhooks::WebhookError::IdentityNotExists
+            | application::webhooks::WebhookError::DiscussionNotExists => {
+                Self::NotFound(value.to_string())
+            }
             application::webhooks::WebhookError::Technical(_) => Self::Technical,
         }
     }
@@ -113,7 +122,11 @@ async fn post_webhook_key(
     Ok(StatusCode::CREATED)
 }
 
-async fn verify_signature_if_needed(app_config: &AppConfig, headers: HeaderMap, body: String) -> Result<(), WebhookError> {
+async fn verify_signature_if_needed(
+    app_config: &AppConfig,
+    headers: HeaderMap,
+    body: String,
+) -> Result<(), WebhookError> {
     if let Some(signature_http_header) = &app_config.signature_http_header {
         log::debug!("Verifying signature of incoming webhook...");
 
@@ -121,18 +134,34 @@ async fn verify_signature_if_needed(app_config: &AppConfig, headers: HeaderMap, 
 
         let mut timestamp: Option<u64> = None;
         if let Some(timestamp_header) = &app_config.timestamp_http_header {
-            timestamp = headers.get(timestamp_header).map(|header| u64::from_be_bytes(header.as_bytes().try_into().unwrap()));
+            unimplemented!("Timestamp check not implemented yed");
+            
+            timestamp = headers
+                .get(timestamp_header)
+                .map(|header| u64::from_be_bytes(header.as_bytes().try_into().unwrap()));
 
             message_to_verify = format!("{}:{}", timestamp.unwrap(), message_to_verify);
         }
 
-        let signature = headers.get(signature_http_header).ok_or(WebhookError::DataMissing("SIGNATURE HEADER".to_string()))?;
+        let signature = headers
+            .get(signature_http_header)
+            .ok_or(WebhookError::DataMissing("SIGNATURE HEADER".to_string()))?;
 
         application::auth::verify_incoming_webhook(
-            application::auth::HmacSecretKey(app_config.hmac_secret_key.clone().ok_or(WebhookError::Auth)?.as_bytes().to_vec()), 
-            timestamp, 
-            application::auth::WebhookSignature(hex::decode(signature.to_str().unwrap()).unwrap()), 
-            message_to_verify.as_bytes()).await.map_err(|_| WebhookError::Auth)?
+            application::auth::HmacSecretKey(
+                app_config
+                    .hmac_secret_key
+                    .clone()
+                    .ok_or(WebhookError::Auth)?
+                    .as_bytes()
+                    .to_vec(),
+            ),
+            timestamp,
+            application::auth::WebhookSignature(hex::decode(signature.to_str().unwrap()).unwrap()),
+            message_to_verify.as_bytes(),
+        )
+        .await
+        .map_err(|_| WebhookError::Auth)?
     }
 
     Ok(())

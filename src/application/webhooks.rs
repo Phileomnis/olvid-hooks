@@ -1,10 +1,12 @@
-use chrono::{Utc};
+use chrono::Utc;
 use thiserror::Error;
 use uuid::Uuid;
 
 use crate::{
     domain::entities::webhook::WebhookEntity,
-    infrastructure::{InfrastructureError, olvid_daemon::OlvidDaemonClient, postgres::webhooks::Webhook},
+    infrastructure::{
+        InfrastructureError, olvid_daemon::OlvidDaemonClient, postgres::webhooks::Webhook,
+    },
 };
 
 #[derive(Error, Debug)]
@@ -30,18 +32,29 @@ pub async fn create_webhook(
     log::info!("Creating webhook {:}", name);
 
     // Verify that provided olvid identity exists in daemon before persisting webhook
-    if !olvid_daemon_client.identity_exists(olvid_identity_key).await.unwrap_or(false) {
+    if !olvid_daemon_client
+        .identity_exists(olvid_identity_key)
+        .await
+        .unwrap_or(false)
+    {
         log::warn!("Could not create webhook: provided Olvid identity does not exist");
 
         return Err(WebhookError::IdentityNotExists);
     }
 
     // Verify that provided olvid discussion exists before persisting webhook
-    if !olvid_daemon_client.discussion_exists(olvid_identity_key, discussion_id).await.unwrap_or(false) {
-        log::warn!("Could not create webhook: provided olvid discussion ({}) does not exist", discussion_id);
+    if !olvid_daemon_client
+        .discussion_exists(olvid_identity_key, discussion_id)
+        .await
+        .unwrap_or(false)
+    {
+        log::warn!(
+            "Could not create webhook: provided olvid discussion ({}) does not exist",
+            discussion_id
+        );
 
         return Err(WebhookError::DiscussionNotExists);
-    } 
+    }
 
     let mut transaction = pool.begin().await.map_err(InfrastructureError::Database)?;
 
@@ -58,7 +71,10 @@ pub async fn create_webhook(
 
     let persisted_webhook = webhook_to_persist.save(&mut transaction).await?;
 
-    transaction.commit().await.map_err(InfrastructureError::Database)?;
+    transaction
+        .commit()
+        .await
+        .map_err(InfrastructureError::Database)?;
 
     Ok(persisted_webhook)
 }
@@ -93,7 +109,10 @@ pub async fn trigger_webhook(
         )
         .await?;
 
-    transaction.commit().await.map_err(InfrastructureError::Database)?;
+    transaction
+        .commit()
+        .await
+        .map_err(InfrastructureError::Database)?;
 
     Ok(())
 }
