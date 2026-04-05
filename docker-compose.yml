@@ -12,6 +12,7 @@ services:
       - 50051:50051
     volumes:
       - ./data:/daemon/data:z
+
   cli:
     image: olvid/bot-python-runner:1.5.0
     entrypoint: "olvid-cli"
@@ -46,27 +47,9 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-    # set shared memory limit when using docker compose
-    shm_size: 128mb
     ports:
       - 5432:5432
     environment:
       POSTGRES_USER: root
       POSTGRES_PASSWORD: root
       POSTGRES_DB: olvid_hooks
-
-  olvid_webhooks:
-    image: phileomnis/olvid-webhooks:latest
-    container_name: olvid_webhooks_app
-    ports:
-      - 3000:8080
-    depends_on:
-      db:
-        condition: service_healthy
-      daemon:
-        condition: service_healthy
-    environment:
-      - DATABASE_URL=postgres://root:root@db/olvid_hooks
-      - OLVID_DAEMON_URL=http://daemon:50051
-    volumes:
-      - ./target/debug/olvid-webhooks:/usr/local/bin/olvid-webhooks
