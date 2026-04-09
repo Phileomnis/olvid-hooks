@@ -41,7 +41,7 @@ services:
     image: phileomnis/olvid-webhooks:latest
     container_name: olvid_webhooks_app
     ports:
-      - 3000:8080
+      - 9999:8080
     depends_on:
       db:
         condition: service_healthy

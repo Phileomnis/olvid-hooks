@@ -12,7 +12,7 @@ infra-down:
     docker compose down
 
 # Will run integration tests
-test port="3000": build _infra-up-test && _infra-down-test
+test port="9999": build _infra-up-test && _infra-down-test
     ./tests/before.sh
     hurl --test tests/e2e/*.hurl --variables-file ./tests/variables.hurl --variable APPLICATION_PORT={{port}}
 
