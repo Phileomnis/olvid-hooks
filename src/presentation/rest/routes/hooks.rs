@@ -131,18 +131,7 @@ async fn verify_signature_if_needed(
     if let Some(signature_http_header) = &app_config.signature_http_header {
         debug!("Verifying signature of incoming webhook...");
 
-        let mut message_to_verify = body.clone();
-
-        let mut timestamp: Option<u64> = None;
-        if let Some(timestamp_header) = &app_config.timestamp_http_header {
-            unimplemented!("Timestamp check not implemented yed");
-            
-            timestamp = headers
-                .get(timestamp_header)
-                .map(|header| u64::from_be_bytes(header.as_bytes().try_into().unwrap()));
-
-            message_to_verify = format!("{}:{}", timestamp.unwrap(), message_to_verify);
-        }
+        let message_to_verify = body.clone();
 
         let signature = headers
             .get(signature_http_header)
@@ -157,7 +146,6 @@ async fn verify_signature_if_needed(
                     .as_bytes()
                     .to_vec(),
             ),
-            timestamp,
             application::auth::WebhookSignature(hex::decode(signature.to_str().unwrap()).unwrap()),
             message_to_verify.as_bytes(),
         )

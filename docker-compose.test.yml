@@ -50,5 +50,7 @@ services:
     environment:
       - DATABASE_URL=postgres://root:root@db:5432/olvid_hooks
       - OLVID_DAEMON_URL=http://olvid_daemon:50051
+      - SIGNATURE_HTTP_HEADER=X-Grafana-Alerting-Signature
+      - HMAC_SECRET_KEY=topsecretkey
     volumes:
       - ./target/debug/olvid-webhooks:/usr/local/bin/olvid-webhooks
