@@ -4,7 +4,8 @@ Provides HTTP webhooks functionnality to Olvid messaging system to easily send O
 
 Was first built to be used as a **Grafana alerting contact point** to notify people through Olvid but I imagine it can be useful for any other system.
 
-This is not an official Olvid product.
+> [!IMPORTANT]
+> This is not an official Olvid product.
 
 # Usage
 Prerequisites
@@ -69,7 +70,7 @@ This should send "My message to send" to the configured discussion.
 - Olvid daemon setup (documented [here](https://doc.bot.olvid.io/en/stable/index.html#installation))
 - A PostgreSQL database
 
-The app is provided as a Docker image with the web service inside listening on port 8080.
+The app is provided as a [Docker image](https://hub.docker.com/r/phileomnis/olvid-hooks) with the web service inside listening on port 8080.
 
 2 environment variables are required:
 - DATABASE_URL => connection url to the PostgreSQL database (ex: postgres://user:pw@127.0.0.1:5432/olvid_hooks)
@@ -88,3 +89,6 @@ Documented on [the Grafana website](https://grafana.com/docs/grafana/latest/aler
 # Planned features
 - UI
 - Cancelling webhooks
+
+> [!NOTE]
+> No LLM was used in the development of this project. If the code is bad, it's only my fault!
