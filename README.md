@@ -7,6 +7,9 @@ Was first built to be used as a **Grafana alerting contact point** to notify peo
 > [!IMPORTANT]
 > This is not an official Olvid product.
 
+## Grafana alert example
+<img src="docs/assets/grafana_olvid_message.jpg" height="400">
+
 # Usage
 Prerequisites
 - A discussion id of a an Olvid discussion to send messages to.
