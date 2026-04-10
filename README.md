@@ -89,6 +89,9 @@ You can secure your webhooks using HMAC signature with these 2 optional environm
 
 Documented on [the Grafana website](https://grafana.com/docs/grafana/latest/alerting/configure-notifications/manage-contact-points/integrations/webhook-notifier/#hmac-signature)
 
+# Security warnings
+- This project is in its early stage of development and has not been roughly tested, use at your own risk
+
 # Planned features
 - UI
 - Cancelling webhooks
