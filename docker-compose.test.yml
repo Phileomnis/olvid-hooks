@@ -1,6 +1,6 @@
 services:
   olvid_daemon:
-    image: olvid/bot-daemon:1.5.0
+    image: olvid/bot-daemon:2.0.1
     healthcheck:
       test: bash -c "exec 6<> /dev/tcp/localhost/50051"
       interval: 5s
@@ -10,7 +10,7 @@ services:
       - OLVID_ADMIN_CLIENT_KEY_CLI=a1312e56-a5b7-4d11-a63d-3e600f4f10d2
 
   cli:
-    image: olvid/bot-python-runner:1.5.0
+    image: olvid/bot-python-runner:2.0.1
     entrypoint: "olvid-cli"
     healthcheck:
       test: ["CMD", "olvid-cli", "identity", "get"]
@@ -19,7 +19,7 @@ services:
       retries: 5
     environment:
       - OLVID_ADMIN_CLIENT_KEY=a1312e56-a5b7-4d11-a63d-3e600f4f10d2
-      - OLVID_DAEMON_TARGET=olvid_daemon:50051
+      - OLVID_DAEMON_URL=olvid_daemon:50051
     stdin_open: true
     tty: true
     profiles: ["cli"]
