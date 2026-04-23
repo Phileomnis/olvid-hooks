@@ -2,6 +2,7 @@ use chrono::{DateTime, Utc};
 use uuid::Uuid;
 
 pub struct WebhookEntity {
+    pub id: u64,
     pub name: String,
     pub description: Option<String>,
     pub discussion_id: u64,

@@ -6,6 +6,9 @@ use crate::{domain::entities::webhook::WebhookEntity, infrastructure::Infrastruc
 
 #[derive(Builder, sqlx::FromRow, Debug)]
 pub struct Webhook {
+    #[builder(skip)]
+    #[sqlx(try_from = "i32")]
+    id: u64,
     name: String,
     description: Option<String>,
     #[sqlx(try_from = "i32")]
@@ -18,6 +21,7 @@ pub struct Webhook {
 impl From<Webhook> for WebhookEntity {
     fn from(val: Webhook) -> Self {
         WebhookEntity {
+            id: val.id,
             name: val.name,
             description: val.description,
             discussion_id: val.olvid_discussion_id,
@@ -56,7 +60,7 @@ impl Webhook {
     ) -> Result<Option<WebhookEntity>, InfrastructureError> {
         let webhook: Option<Webhook> = sqlx::query_as(
             r#"
-                SELECT name, description, olvid_discussion_id, secret_key, olvid_identity_key, created_at
+                SELECT id, name, description, olvid_discussion_id, secret_key, olvid_identity_key, created_at
                 FROM webhooks
                 WHERE secret_key = $1
             "#
@@ -66,5 +70,20 @@ impl Webhook {
         .await?;
 
         Ok(webhook.map(|w| w.into()))
+    }
+
+    pub async fn find_all(
+        transaction: &mut sqlx::Transaction<'_, sqlx::Postgres>,
+    ) -> Result<Vec<WebhookEntity>, InfrastructureError> {
+        let webhooks: Vec<Webhook> = sqlx::query_as(
+            r#"
+            SELECT id, name, description, olvid_discussion_id, secret_key, olvid_identity_key, created_at
+            FROM webhooks
+            "#
+        )
+        .fetch_all(&mut **transaction)
+        .await?;
+
+        Ok(webhooks.into_iter().map(|webhook| webhook.into()).collect())
     }
 }

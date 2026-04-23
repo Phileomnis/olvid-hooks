@@ -22,6 +22,19 @@ pub enum WebhookError {
     Technical(#[from] InfrastructureError),
 }
 
+pub async fn get_webhooks(pool: &sqlx::PgPool) -> Result<Vec<WebhookEntity>, WebhookError> {
+    let mut transaction = pool.begin().await.map_err(InfrastructureError::Database)?;
+
+    let webhooks = Webhook::find_all(&mut transaction).await?;
+
+    transaction
+        .commit()
+        .await
+        .map_err(InfrastructureError::Database)?;
+
+    Ok(webhooks)
+}
+
 pub async fn create_webhook(
     pool: &sqlx::PgPool,
     olvid_daemon_client: &mut OlvidDaemonClient,

@@ -1,4 +1,4 @@
-use std::{sync::Arc};
+use std::sync::Arc;
 
 use clap::Parser;
 use olvid_webhooks::{

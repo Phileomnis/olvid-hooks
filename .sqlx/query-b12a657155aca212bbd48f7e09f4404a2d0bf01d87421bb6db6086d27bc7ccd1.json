@@ -1,0 +1,50 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT name, description, olvid_discussion_id, secret_key, olvid_identity_key, created_at\n            FROM webhooks\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "olvid_discussion_id",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 3,
+        "name": "secret_key",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "olvid_identity_key",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "b12a657155aca212bbd48f7e09f4404a2d0bf01d87421bb6db6086d27bc7ccd1"
+}

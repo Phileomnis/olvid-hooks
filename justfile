@@ -23,7 +23,7 @@ build-docker-image:
     docker build -t phileomnis/olvid-webhooks .
 
 _infra-up-test:
-    docker compose --file docker-compose.test.yml up -d
+    docker compose --file docker-compose.test.yml up -d --force-recreate
 
 _infra-down-test:
     docker compose --file docker-compose.test.yml down
