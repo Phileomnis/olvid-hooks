@@ -10,6 +10,3 @@ pub struct WebhookEntity {
     pub olvid_identity_key: Uuid,
     pub created_at: DateTime<Utc>,
 }
-
-pub struct OlvidBotName(String);
-pub struct OlvidDiscussionName(String);

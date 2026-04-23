@@ -1,11 +1,10 @@
 use std::sync::Arc;
 
 use axum::{
-    Json, Router,
+    Json
     extract::{Path, State},
     http::StatusCode,
     response::{IntoResponse, Response},
-    routing::{get, post},
 };
 use hyper::HeaderMap;
 use serde::{Deserialize, Serialize};
@@ -77,7 +76,7 @@ struct Webhook {
     id: u64,
     name: String,
     description: Option<String>,
-    olvid_discussion_id: u64
+    olvid_discussion_id: u64,
 }
 
 impl From<WebhookEntity> for Webhook {
@@ -86,7 +85,7 @@ impl From<WebhookEntity> for Webhook {
             id: val.id,
             name: val.name,
             description: val.description,
-            olvid_discussion_id: val.discussion_id
+            olvid_discussion_id: val.discussion_id,
         }
     }
 }
@@ -103,12 +102,17 @@ impl From<WebhookEntity> for Webhook {
 async fn get_webhooks(
     State(state): State<Arc<AppState>>,
 ) -> Result<impl IntoResponse, WebhookError> {
-    let webhook_entities = application::webhooks::get_webhooks(
-        &state.pg_pool,
-    )
-    .await?;
+    let webhook_entities = application::webhooks::get_webhooks(&state.pg_pool).await?;
 
-    Ok((StatusCode::OK, Json::<Vec<Webhook>>(webhook_entities.into_iter().map(|webhook_entity| webhook_entity.into()).collect())))
+    Ok((
+        StatusCode::OK,
+        Json::<Vec<Webhook>>(
+            webhook_entities
+                .into_iter()
+                .map(|webhook_entity| webhook_entity.into())
+                .collect(),
+        ),
+    ))
 }
 
 #[derive(Debug, Serialize, ToSchema)]
@@ -163,7 +167,10 @@ async fn post_webhook(
     )
     .await?;
 
-    Ok((StatusCode::CREATED, Json::<CreatedWebhook>(webhook_entity.into())))
+    Ok((
+        StatusCode::CREATED,
+        Json::<CreatedWebhook>(webhook_entity.into()),
+    ))
 }
 
 #[utoipa::path(

@@ -6,7 +6,7 @@ use crate::{domain::entities::webhook::WebhookEntity, infrastructure::Infrastruc
 
 #[derive(Builder, sqlx::FromRow, Debug)]
 pub struct Webhook {
-    #[builder(skip)] 
+    #[builder(skip)]
     #[sqlx(try_from = "i32")]
     id: u64,
     name: String,
@@ -72,7 +72,9 @@ impl Webhook {
         Ok(webhook.map(|w| w.into()))
     }
 
-    pub async fn find_all(transaction: &mut sqlx::Transaction<'_, sqlx::Postgres>) -> Result<Vec<WebhookEntity>, InfrastructureError> {
+    pub async fn find_all(
+        transaction: &mut sqlx::Transaction<'_, sqlx::Postgres>,
+    ) -> Result<Vec<WebhookEntity>, InfrastructureError> {
         let webhooks: Vec<Webhook> = sqlx::query_as(
             r#"
             SELECT id, name, description, olvid_discussion_id, secret_key, olvid_identity_key, created_at
@@ -81,7 +83,6 @@ impl Webhook {
         )
         .fetch_all(&mut **transaction)
         .await?;
-        
 
         Ok(webhooks.into_iter().map(|webhook| webhook.into()).collect())
     }
