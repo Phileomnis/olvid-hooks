@@ -16,6 +16,10 @@ Prerequisites
 - A client identity key of an already configured Olvid bot (member of the discussion)
 
 Please see [Olvid Bots Documentation](https://doc.bot.olvid.io/en/stable/) to know more about obtaining those.
+
+> [!TIP]
+> Swagger is available at *olvid-webhooks.yourserver.com/swagger-ui*
+
 ## Create a webhook
 
 No UI is available (yet) in order to create webhook, but you can easily do so by making the following HTTP request:
