@@ -1,7 +1,7 @@
 use std::sync::Arc;
 
 use axum::{
-    Json
+    Json,
     extract::{Path, State},
     http::StatusCode,
     response::{IntoResponse, Response},
