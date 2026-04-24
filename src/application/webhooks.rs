@@ -27,6 +27,8 @@ pub async fn get_webhooks(pool: &sqlx::PgPool) -> Result<Vec<WebhookEntity>, Web
 
     let webhooks = Webhook::find_all(&mut transaction).await?;
 
+    
+
     transaction
         .commit()
         .await
